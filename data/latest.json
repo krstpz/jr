@@ -1,46 +1,59 @@
 {
- "generatedAt": "2026-12-17T02:41:46.359Z",
- "model": "market",
+ "generatedAt": "2026-12-18T01:37:54.033Z",
+ "model": "ensemble",
  "staleSources": [],
- "spotLast": 1351.5,
- "spotLastDate": "2026-12-16",
+ "spotLast": 1344.58,
+ "spotLastDate": "2026-12-17",
  "latest": {
   "month": "2026-12",
-  "spot": 1326.09,
-  "fair": 1388.77,
-  "lo": 1314.14,
-  "hi": 1467.63,
-  "gap": -62.68,
-  "gapPct": -4.51,
-  "z": -1.375,
-  "nowcast": false,
-  "bandPosition": 0.078
+  "spot": 1327.51,
+  "fair": 1405.97,
+  "lo": 1325.73,
+  "hi": 1491.06,
+  "gap": -78.46,
+  "gapPct": -5.58,
+  "z": -1.607,
+  "nowcast": true,
+  "bandPosition": 0.011
  },
  "ecm": {
   "month": "2026-12",
   "prevMonth": "2026-11",
-  "predictedChangeKrw": 14.8,
-  "actualChangeKrw": -14.1,
-  "remainingKrw": 28.9
+  "predictedChangeKrw": 17.2,
+  "actualChangeKrw": -12.7,
+  "remainingKrw": 29.8
  },
  "stats": {
-  "r2": 0.894,
-  "sigma": 0.03358,
-  "sigmaPct": 3.36,
-  "bandHalfWidthPct": 5.52
+  "r2": 0.8647,
+  "sigma": 0.03572,
+  "sigmaPct": 3.57,
+  "bandHalfWidthPct": 5.88,
+  "meanResid": 0.0009
  },
  "sensitivity": {
+  "spread10y": {
+   "per": "+10bp",
+   "krw": 0.7984464962891277
+  },
   "dxy": {
    "per": "+1%",
-   "krw": 0.8191217954524966
+   "krw": 3.753273479974987
+  },
+  "brent": {
+   "per": "+1%",
+   "krw": 0.14152967283255138
+  },
+  "kr_trade": {
+   "per": "+10 십억달러",
+   "krw": 0.5579150409381985
   },
   "usdjpy": {
    "per": "+1%",
-   "krw": 6.837353497893701
+   "krw": 5.692312282151842
   },
   "usdcny": {
    "per": "+1%",
-   "krw": 7.7252545818292635
+   "krw": 6.426792773493192
   }
  }
 }
