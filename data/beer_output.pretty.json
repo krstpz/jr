@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-12-19T01:31:35.579Z",
+ "generatedAt": "2026-12-22T03:26:06.474Z",
  "sample": {
   "start": "2014-01",
   "end": "2026-12",
@@ -9,8 +9,8 @@
  "ci": 0.9,
  "spot": {
   "firstDate": "2012-12-31",
-  "lastDate": "2026-12-18",
-  "last": 1345.05,
+  "lastDate": "2026-12-21",
+  "last": 1333.26,
   "monthlyAverage": [
    {
     "date": "2014-01",
@@ -634,7 +634,7 @@
    },
    {
     "date": "2026-12",
-    "value": 1328.76
+    "value": 1329.06
    }
   ]
  },
@@ -643,18 +643,20 @@
    "id": "spread10y",
    "name": "한미 10년물 금리차 (US−KR)",
    "tier": "fundamental",
-   "firstDate": null,
-   "lastDate": null,
-   "coverage": 0,
-   "excluded": "no data",
-   "nowcastMonths": []
+   "firstDate": "2013-01-01",
+   "lastDate": "2026-11-01",
+   "coverage": 1,
+   "excluded": null,
+   "nowcastMonths": [
+    "2026-12"
+   ]
   },
   {
    "id": "dxy",
    "name": "달러인덱스 (DXY, ECB 환율로 산출)",
    "tier": "market",
    "firstDate": "2012-12-31",
-   "lastDate": "2026-12-18",
+   "lastDate": "2026-12-21",
    "coverage": 1,
    "excluded": null,
    "nowcastMonths": []
@@ -663,10 +665,10 @@
    "id": "brent",
    "name": "브렌트유",
    "tier": "fundamental",
-   "firstDate": null,
-   "lastDate": null,
-   "coverage": 0,
-   "excluded": "no data",
+   "firstDate": "1987-05-20",
+   "lastDate": "2026-12-15",
+   "coverage": 1,
+   "excluded": null,
    "nowcastMonths": []
   },
   {
@@ -674,11 +676,10 @@
    "name": "한국 무역수지 12개월 누적 (OECD IMTS, 십억달러)",
    "tier": "fundamental",
    "firstDate": "2013-01-01",
-   "lastDate": "2026-10-01",
+   "lastDate": "2026-11-01",
    "coverage": 0.929,
    "excluded": null,
    "nowcastMonths": [
-    "2026-11",
     "2026-12"
    ]
   },
@@ -687,7 +688,7 @@
    "name": "달러/엔",
    "tier": "market",
    "firstDate": "2012-12-31",
-   "lastDate": "2026-12-18",
+   "lastDate": "2026-12-21",
    "coverage": 1,
    "excluded": null,
    "nowcastMonths": []
@@ -697,27 +698,1895 @@
    "name": "달러/위안",
    "tier": "market",
    "firstDate": "2012-12-31",
-   "lastDate": "2026-12-18",
+   "lastDate": "2026-12-21",
    "coverage": 1,
    "excluded": null,
    "nowcastMonths": []
   }
  ],
- "defaultModel": "market",
+ "defaultModel": "ensemble",
  "models": {
   "beer": {
    "id": "beer",
    "name": "BEER (펀더멘털)",
-   "ok": false,
-   "reason": "required driver(s) unusable: spread10y",
-   "dropped": [
+   "description": "금리차·달러인덱스·유가·무역수지 사용",
+   "ok": true,
+   "sample": {
+    "start": "2014-12",
+    "end": "2026-11",
+    "n": 144
+   },
+   "ci": {
+    "level": 0.9,
+    "z": 1.6449
+   },
+   "stats": {
+    "r2": 0.6328,
+    "sigma": 0.05966,
+    "sigmaPct": 5.97,
+    "bandHalfWidthPct": 9.81
+   },
+   "oos": {
+    "minTrainMonths": 60,
+    "blockMonths": 12,
+    "longRun": {
+     "n": 95,
+     "sigmaPct": 10.58
+    },
+    "ecm": {
+     "n": 95,
+     "rmseKrw": 30.1,
+     "naiveRmseKrw": 26.8,
+     "skill": -0.126,
+     "hitRate": 0.6
+    }
+   },
+   "intercept": {
+    "coef": 1.3663245402720463,
+    "se": 0.6023353017648595,
+    "tstat": 2.2683786526685
+   },
+   "drivers": [
     {
      "id": "spread10y",
-     "reason": "no data"
+     "name": "한미 10년물 금리차 (US−KR)",
+     "unit": "%p",
+     "transform": "level",
+     "tier": "fundamental",
+     "coef": 0.033164472169705306,
+     "se": 0.00952744472368815,
+     "tstat": 3.4809409166393013,
+     "lastDate": "2026-11-01",
+     "coverage": 1,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10bp",
+      "krw": 4.89214010124706
+     }
+    },
+    {
+     "id": "dxy",
+     "name": "달러인덱스 (DXY, ECB 환율로 산출)",
+     "unit": "pt",
+     "transform": "log",
+     "tier": "market",
+     "coef": 1.1985238960710944,
+     "se": 0.13478707903356207,
+     "tstat": 8.891979147145559,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 17.6677752970643
+     }
     },
     {
      "id": "brent",
-     "reason": "no data"
+     "name": "브렌트유",
+     "unit": "USD/bbl",
+     "transform": "log",
+     "tier": "fundamental",
+     "coef": 0.05553585481026019,
+     "se": 0.017536053973606917,
+     "tstat": 3.166952775912177,
+     "lastDate": "2026-12-15",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 0.8140225265841783
+     }
+    },
+    {
+     "id": "kr_trade",
+     "name": "한국 무역수지 12개월 누적 (OECD IMTS, 십억달러)",
+     "unit": "십억달러",
+     "transform": "roll12",
+     "tier": "fundamental",
+     "coef": 0.0001667171613186358,
+     "se": 0.0000891297782488364,
+     "tstat": 1.8704990026249988,
+     "lastDate": "2026-11-01",
+     "coverage": 0.929,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10 십억달러",
+      "krw": 2.457241371971683
+     }
+    }
+   ],
+   "dropped": [],
+   "ecm": {
+    "alpha": 0.0015633511230315224,
+    "gamma": -0.03705453833438653,
+    "gammaT": -1.4198072427047765,
+    "betas": [
+     {
+      "id": "spread10y",
+      "coef": -0.020437848461597644,
+      "tstat": -1.6991642398569995
+     },
+     {
+      "id": "dxy",
+      "coef": 0.697532510741275,
+      "tstat": 7.563041405652884
+     },
+     {
+      "id": "brent",
+      "coef": 0.003883104391184087,
+      "tstat": 0.3248405527622534
+     },
+     {
+      "id": "kr_trade",
+      "coef": -0.00032012804087517627,
+      "tstat": -1.7920642725935376
+     }
+    ],
+    "sigma": 0.016037109018399134,
+    "r2": 0.3283343995711633,
+    "n": 143,
+    "halfLifeMonths": 18.357380016196625,
+    "latest": {
+     "month": "2026-12",
+     "prevMonth": "2026-11",
+     "predictedChangeKrw": 26.6,
+     "actualChangeKrw": -11.1,
+     "remainingKrw": 37.8
+    }
+   },
+   "latest": {
+    "month": "2026-12",
+    "spot": 1329.06,
+    "fair": 1472.67,
+    "lo": 1335.01,
+    "hi": 1624.52,
+    "gap": -143.61,
+    "gapPct": -9.75,
+    "z": -1.72,
+    "nowcast": true,
+    "bandPosition": -0.021
+   },
+   "series": [
+    {
+     "date": "2014-01",
+     "spot": 1068.27,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-02",
+     "spot": 1070.8,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-03",
+     "spot": 1070.72,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-04",
+     "spot": 1043.48,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-05",
+     "spot": 1024.69,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-06",
+     "spot": 1019.28,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-07",
+     "spot": 1020.99,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-08",
+     "spot": 1024.42,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-09",
+     "spot": 1035.67,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-10",
+     "spot": 1061.55,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-11",
+     "spot": 1098.74,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-12",
+     "spot": 1102.86,
+     "fair": 1061.04,
+     "lo": 961.85,
+     "hi": 1170.44,
+     "gap": 41.83,
+     "z": 0.648,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-01",
+     "spot": 1089.44,
+     "fair": 1099.45,
+     "lo": 996.68,
+     "hi": 1212.82,
+     "gap": -10,
+     "z": -0.153,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-02",
+     "spot": 1101.81,
+     "fair": 1141.62,
+     "lo": 1034.91,
+     "hi": 1259.34,
+     "gap": -39.81,
+     "z": -0.595,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-03",
+     "spot": 1112.91,
+     "fair": 1193.8,
+     "lo": 1082.21,
+     "hi": 1316.89,
+     "gap": -80.88,
+     "z": -1.176,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-04",
+     "spot": 1085.81,
+     "fair": 1199.29,
+     "lo": 1087.19,
+     "hi": 1322.96,
+     "gap": -113.48,
+     "z": -1.666,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-05",
+     "spot": 1094.48,
+     "fair": 1165.43,
+     "lo": 1056.49,
+     "hi": 1285.61,
+     "gap": -70.95,
+     "z": -1.053,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-06",
+     "spot": 1113.7,
+     "fair": 1171.04,
+     "lo": 1061.57,
+     "hi": 1291.79,
+     "gap": -57.34,
+     "z": -0.842,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-07",
+     "spot": 1146.63,
+     "fair": 1189.17,
+     "lo": 1078.01,
+     "hi": 1311.79,
+     "gap": -42.53,
+     "z": -0.61,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-08",
+     "spot": 1179.04,
+     "fair": 1168.41,
+     "lo": 1059.19,
+     "hi": 1288.89,
+     "gap": 10.63,
+     "z": 0.152,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-09",
+     "spot": 1185.25,
+     "fair": 1167.06,
+     "lo": 1057.97,
+     "hi": 1287.4,
+     "gap": 18.19,
+     "z": 0.259,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-10",
+     "spot": 1144.71,
+     "fair": 1165.57,
+     "lo": 1056.62,
+     "hi": 1285.75,
+     "gap": -20.86,
+     "z": -0.303,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-11",
+     "spot": 1154.32,
+     "fair": 1211.11,
+     "lo": 1097.9,
+     "hi": 1336,
+     "gap": -56.79,
+     "z": -0.805,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-12",
+     "spot": 1174.49,
+     "fair": 1195.54,
+     "lo": 1083.79,
+     "hi": 1318.82,
+     "gap": -21.06,
+     "z": -0.298,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-01",
+     "spot": 1204.03,
+     "fair": 1189.41,
+     "lo": 1078.23,
+     "hi": 1312.06,
+     "gap": 14.62,
+     "z": 0.205,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-02",
+     "spot": 1216.89,
+     "fair": 1161.56,
+     "lo": 1052.98,
+     "hi": 1281.34,
+     "gap": 55.33,
+     "z": 0.78,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-03",
+     "spot": 1184.98,
+     "fair": 1166.94,
+     "lo": 1057.86,
+     "hi": 1287.27,
+     "gap": 18.05,
+     "z": 0.257,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-04",
+     "spot": 1146.98,
+     "fair": 1140.34,
+     "lo": 1033.75,
+     "hi": 1257.93,
+     "gap": 6.64,
+     "z": 0.097,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-05",
+     "spot": 1175.5,
+     "fair": 1149.42,
+     "lo": 1041.98,
+     "hi": 1267.94,
+     "gap": 26.08,
+     "z": 0.376,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-06",
+     "spot": 1167.23,
+     "fair": 1155.42,
+     "lo": 1047.41,
+     "hi": 1274.56,
+     "gap": 11.81,
+     "z": 0.17,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-07",
+     "spot": 1142.01,
+     "fair": 1179.42,
+     "lo": 1069.17,
+     "hi": 1301.03,
+     "gap": -37.41,
+     "z": -0.54,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-08",
+     "spot": 1110.92,
+     "fair": 1165.4,
+     "lo": 1056.46,
+     "hi": 1285.56,
+     "gap": -54.48,
+     "z": -0.802,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-09",
+     "spot": 1109.63,
+     "fair": 1167.42,
+     "lo": 1058.3,
+     "hi": 1287.8,
+     "gap": -57.79,
+     "z": -0.851,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-10",
+     "spot": 1127.46,
+     "fair": 1205.93,
+     "lo": 1093.2,
+     "hi": 1330.28,
+     "gap": -78.47,
+     "z": -1.128,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-11",
+     "spot": 1163.99,
+     "fair": 1228.44,
+     "lo": 1113.61,
+     "hi": 1355.11,
+     "gap": -64.45,
+     "z": -0.903,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-12",
+     "spot": 1184.35,
+     "fair": 1281.78,
+     "lo": 1161.97,
+     "hi": 1413.95,
+     "gap": -97.43,
+     "z": -1.325,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-01",
+     "spot": 1181.94,
+     "fair": 1273.49,
+     "lo": 1154.45,
+     "hi": 1404.8,
+     "gap": -91.54,
+     "z": -1.25,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-02",
+     "spot": 1142.48,
+     "fair": 1260.54,
+     "lo": 1142.71,
+     "hi": 1390.52,
+     "gap": -118.07,
+     "z": -1.648,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-03",
+     "spot": 1133.77,
+     "fair": 1257.49,
+     "lo": 1139.95,
+     "hi": 1387.16,
+     "gap": -123.72,
+     "z": -1.736,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-04",
+     "spot": 1133.72,
+     "fair": 1241.75,
+     "lo": 1125.68,
+     "hi": 1369.79,
+     "gap": -108.03,
+     "z": -1.526,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-05",
+     "spot": 1126.01,
+     "fair": 1209.45,
+     "lo": 1096.4,
+     "hi": 1334.17,
+     "gap": -83.44,
+     "z": -1.198,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-06",
+     "spot": 1132.09,
+     "fair": 1184.94,
+     "lo": 1074.17,
+     "hi": 1307.12,
+     "gap": -52.85,
+     "z": -0.765,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-07",
+     "spot": 1134.01,
+     "fair": 1161.71,
+     "lo": 1053.12,
+     "hi": 1281.5,
+     "gap": -27.69,
+     "z": -0.404,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-08",
+     "spot": 1131.54,
+     "fair": 1133.86,
+     "lo": 1027.87,
+     "hi": 1250.77,
+     "gap": -2.32,
+     "z": -0.034,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-09",
+     "spot": 1132.17,
+     "fair": 1126.02,
+     "lo": 1020.77,
+     "hi": 1242.13,
+     "gap": 6.14,
+     "z": 0.091,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-10",
+     "spot": 1132.2,
+     "fair": 1148.03,
+     "lo": 1040.71,
+     "hi": 1266.4,
+     "gap": -15.83,
+     "z": -0.233,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-11",
+     "spot": 1100.85,
+     "fair": 1154.4,
+     "lo": 1046.49,
+     "hi": 1273.43,
+     "gap": -53.55,
+     "z": -0.796,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-12",
+     "spot": 1084.33,
+     "fair": 1152.25,
+     "lo": 1044.54,
+     "hi": 1271.06,
+     "gap": -67.92,
+     "z": -1.018,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-01",
+     "spot": 1066.38,
+     "fair": 1118.33,
+     "lo": 1013.79,
+     "hi": 1233.65,
+     "gap": -51.95,
+     "z": -0.797,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-02",
+     "spot": 1078.33,
+     "fair": 1102.9,
+     "lo": 999.81,
+     "hi": 1216.63,
+     "gap": -24.57,
+     "z": -0.378,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-03",
+     "spot": 1071.65,
+     "fair": 1108.01,
+     "lo": 1004.44,
+     "hi": 1222.26,
+     "gap": -36.35,
+     "z": -0.559,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-04",
+     "spot": 1069.51,
+     "fair": 1121.1,
+     "lo": 1016.3,
+     "hi": 1236.7,
+     "gap": -51.59,
+     "z": -0.79,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-05",
+     "spot": 1077.19,
+     "fair": 1171.76,
+     "lo": 1062.23,
+     "hi": 1292.59,
+     "gap": -94.57,
+     "z": -1.41,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-06",
+     "spot": 1094.39,
+     "fair": 1184.63,
+     "lo": 1073.9,
+     "hi": 1306.78,
+     "gap": -90.24,
+     "z": -1.328,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-07",
+     "spot": 1123.63,
+     "fair": 1191.02,
+     "lo": 1079.69,
+     "hi": 1313.84,
+     "gap": -67.39,
+     "z": -0.976,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-08",
+     "spot": 1121.71,
+     "fair": 1206.34,
+     "lo": 1093.58,
+     "hi": 1330.73,
+     "gap": -84.64,
+     "z": -1.219,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-09",
+     "spot": 1120.09,
+     "fair": 1211.15,
+     "lo": 1097.94,
+     "hi": 1336.04,
+     "gap": -91.06,
+     "z": -1.31,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-10",
+     "spot": 1132.13,
+     "fair": 1234.49,
+     "lo": 1119.09,
+     "hi": 1361.78,
+     "gap": -102.36,
+     "z": -1.451,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-11",
+     "spot": 1126.88,
+     "fair": 1235.72,
+     "lo": 1120.21,
+     "hi": 1363.14,
+     "gap": -108.84,
+     "z": -1.545,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-12",
+     "spot": 1122.73,
+     "fair": 1226.52,
+     "lo": 1111.87,
+     "hi": 1352.99,
+     "gap": -103.79,
+     "z": -1.482,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-01",
+     "spot": 1122.49,
+     "fair": 1210.4,
+     "lo": 1097.25,
+     "hi": 1335.2,
+     "gap": -87.91,
+     "z": -1.264,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-02",
+     "spot": 1122.65,
+     "fair": 1221.13,
+     "lo": 1106.98,
+     "hi": 1347.05,
+     "gap": -98.48,
+     "z": -1.409,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-03",
+     "spot": 1132.21,
+     "fair": 1224.98,
+     "lo": 1110.48,
+     "hi": 1351.3,
+     "gap": -92.77,
+     "z": -1.32,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-04",
+     "spot": 1142.93,
+     "fair": 1238.7,
+     "lo": 1122.91,
+     "hi": 1366.42,
+     "gap": -95.76,
+     "z": -1.349,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-05",
+     "spot": 1184.86,
+     "fair": 1241.48,
+     "lo": 1125.43,
+     "hi": 1369.5,
+     "gap": -56.63,
+     "z": -0.782,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-06",
+     "spot": 1173.55,
+     "fair": 1215.87,
+     "lo": 1102.21,
+     "hi": 1341.24,
+     "gap": -42.31,
+     "z": -0.594,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-07",
+     "spot": 1176.93,
+     "fair": 1225.14,
+     "lo": 1110.62,
+     "hi": 1351.47,
+     "gap": -48.21,
+     "z": -0.673,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-08",
+     "spot": 1210.72,
+     "fair": 1221.96,
+     "lo": 1107.74,
+     "hi": 1347.97,
+     "gap": -11.24,
+     "z": -0.155,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-09",
+     "spot": 1195.07,
+     "fair": 1231.33,
+     "lo": 1116.23,
+     "hi": 1358.3,
+     "gap": -36.27,
+     "z": -0.501,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-10",
+     "spot": 1184.1,
+     "fair": 1215.2,
+     "lo": 1101.61,
+     "hi": 1340.51,
+     "gap": -31.1,
+     "z": -0.435,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-11",
+     "spot": 1168.42,
+     "fair": 1213.61,
+     "lo": 1100.17,
+     "hi": 1338.75,
+     "gap": -45.19,
+     "z": -0.636,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-12",
+     "spot": 1175.36,
+     "fair": 1214.08,
+     "lo": 1100.59,
+     "hi": 1339.27,
+     "gap": -38.72,
+     "z": -0.543,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-01",
+     "spot": 1167.67,
+     "fair": 1206.07,
+     "lo": 1093.33,
+     "hi": 1330.43,
+     "gap": -38.4,
+     "z": -0.542,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-02",
+     "spot": 1195.43,
+     "fair": 1212.82,
+     "lo": 1099.45,
+     "hi": 1337.88,
+     "gap": -17.39,
+     "z": -0.242,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-03",
+     "spot": 1218.8,
+     "fair": 1151.76,
+     "lo": 1044.1,
+     "hi": 1270.52,
+     "gap": 67.03,
+     "z": 0.948,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-04",
+     "spot": 1223.46,
+     "fair": 1123.8,
+     "lo": 1018.75,
+     "hi": 1239.68,
+     "gap": 99.66,
+     "z": 1.424,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-05",
+     "spot": 1229.53,
+     "fair": 1152.87,
+     "lo": 1045.1,
+     "hi": 1271.74,
+     "gap": 76.66,
+     "z": 1.079,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-06",
+     "spot": 1207.32,
+     "fair": 1140.41,
+     "lo": 1033.81,
+     "hi": 1258.01,
+     "gap": 66.91,
+     "z": 0.956,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-07",
+     "spot": 1198.76,
+     "fair": 1121.86,
+     "lo": 1016.99,
+     "hi": 1237.54,
+     "gap": 76.9,
+     "z": 1.111,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-08",
+     "spot": 1186.54,
+     "fair": 1088.14,
+     "lo": 986.43,
+     "hi": 1200.35,
+     "gap": 98.4,
+     "z": 1.451,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-09",
+     "spot": 1177.57,
+     "fair": 1084.05,
+     "lo": 982.72,
+     "hi": 1195.83,
+     "gap": 93.52,
+     "z": 1.387,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-10",
+     "spot": 1143.97,
+     "fair": 1086.76,
+     "lo": 985.17,
+     "hi": 1198.82,
+     "gap": 57.21,
+     "z": 0.86,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-11",
+     "spot": 1114.82,
+     "fair": 1079.58,
+     "lo": 978.66,
+     "hi": 1190.9,
+     "gap": 35.24,
+     "z": 0.538,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-12",
+     "spot": 1094.97,
+     "fair": 1061.06,
+     "lo": 961.88,
+     "hi": 1170.47,
+     "gap": 33.91,
+     "z": 0.527,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-01",
+     "spot": 1099.91,
+     "fair": 1066.03,
+     "lo": 966.38,
+     "hi": 1175.96,
+     "gap": 33.88,
+     "z": 0.524,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-02",
+     "spot": 1111.83,
+     "fair": 1080.7,
+     "lo": 979.68,
+     "hi": 1192.14,
+     "gap": 31.13,
+     "z": 0.476,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-03",
+     "spot": 1130.85,
+     "fair": 1109.54,
+     "lo": 1005.83,
+     "hi": 1223.96,
+     "gap": 21.31,
+     "z": 0.319,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-04",
+     "spot": 1116.95,
+     "fair": 1103.92,
+     "lo": 1000.73,
+     "hi": 1217.75,
+     "gap": 13.03,
+     "z": 0.197,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-05",
+     "spot": 1123.41,
+     "fair": 1085.87,
+     "lo": 984.37,
+     "hi": 1197.84,
+     "gap": 37.53,
+     "z": 0.57,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-06",
+     "spot": 1122.74,
+     "fair": 1097.04,
+     "lo": 994.5,
+     "hi": 1210.16,
+     "gap": 25.7,
+     "z": 0.388,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-07",
+     "spot": 1145.75,
+     "fair": 1117.76,
+     "lo": 1013.28,
+     "hi": 1233.02,
+     "gap": 27.98,
+     "z": 0.414,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-08",
+     "spot": 1161.07,
+     "fair": 1118.39,
+     "lo": 1013.84,
+     "hi": 1233.71,
+     "gap": 42.68,
+     "z": 0.628,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-09",
+     "spot": 1172.93,
+     "fair": 1120.74,
+     "lo": 1015.98,
+     "hi": 1236.3,
+     "gap": 52.19,
+     "z": 0.763,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-10",
+     "spot": 1181.96,
+     "fair": 1136.84,
+     "lo": 1030.57,
+     "hi": 1254.06,
+     "gap": 45.13,
+     "z": 0.652,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-11",
+     "spot": 1184.33,
+     "fair": 1154.54,
+     "lo": 1046.62,
+     "hi": 1273.59,
+     "gap": 29.79,
+     "z": 0.427,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-12",
+     "spot": 1184.1,
+     "fair": 1163.84,
+     "lo": 1055.05,
+     "hi": 1283.85,
+     "gap": 20.26,
+     "z": 0.289,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-01",
+     "spot": 1196.4,
+     "fair": 1168.4,
+     "lo": 1059.18,
+     "hi": 1288.88,
+     "gap": 28,
+     "z": 0.397,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-02",
+     "spot": 1197.82,
+     "fair": 1175.18,
+     "lo": 1065.33,
+     "hi": 1296.36,
+     "gap": 22.64,
+     "z": 0.32,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-03",
+     "spot": 1221.27,
+     "fair": 1226.8,
+     "lo": 1112.12,
+     "hi": 1353.3,
+     "gap": -5.53,
+     "z": -0.076,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-04",
+     "spot": 1236.58,
+     "fair": 1258.07,
+     "lo": 1140.47,
+     "hi": 1387.79,
+     "gap": -21.49,
+     "z": -0.289,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-05",
+     "spot": 1266.91,
+     "fair": 1303.83,
+     "lo": 1181.95,
+     "hi": 1438.27,
+     "gap": -36.92,
+     "z": -0.481,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-06",
+     "spot": 1279.29,
+     "fair": 1315.14,
+     "lo": 1192.21,
+     "hi": 1450.75,
+     "gap": -35.85,
+     "z": -0.463,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-07",
+     "spot": 1308.64,
+     "fair": 1358.95,
+     "lo": 1231.92,
+     "hi": 1499.08,
+     "gap": -50.31,
+     "z": -0.632,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-08",
+     "spot": 1321.13,
+     "fair": 1348.11,
+     "lo": 1222.1,
+     "hi": 1487.12,
+     "gap": -26.99,
+     "z": -0.339,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-09",
+     "spot": 1395.46,
+     "fair": 1393.88,
+     "lo": 1263.59,
+     "hi": 1537.61,
+     "gap": 1.58,
+     "z": 0.019,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-10",
+     "spot": 1428.45,
+     "fair": 1421.91,
+     "lo": 1289,
+     "hi": 1568.53,
+     "gap": 6.53,
+     "z": 0.077,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-11",
+     "spot": 1357.58,
+     "fair": 1370.49,
+     "lo": 1242.38,
+     "hi": 1511.81,
+     "gap": -12.91,
+     "z": -0.159,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-12",
+     "spot": 1294.44,
+     "fair": 1309.22,
+     "lo": 1186.84,
+     "hi": 1444.22,
+     "gap": -14.78,
+     "z": -0.19,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-01",
+     "spot": 1245.75,
+     "fair": 1286.4,
+     "lo": 1166.15,
+     "hi": 1419.04,
+     "gap": -40.64,
+     "z": -0.538,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-02",
+     "spot": 1277.71,
+     "fair": 1302.71,
+     "lo": 1180.94,
+     "hi": 1437.04,
+     "gap": -25.01,
+     "z": -0.325,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-03",
+     "spot": 1306.13,
+     "fair": 1298.74,
+     "lo": 1177.34,
+     "hi": 1432.66,
+     "gap": 7.39,
+     "z": 0.095,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-04",
+     "spot": 1323.94,
+     "fair": 1270.19,
+     "lo": 1151.46,
+     "hi": 1401.17,
+     "gap": 53.74,
+     "z": 0.695,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-05",
+     "spot": 1327.17,
+     "fair": 1277.22,
+     "lo": 1157.83,
+     "hi": 1408.92,
+     "gap": 49.95,
+     "z": 0.643,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-06",
+     "spot": 1297.47,
+     "fair": 1282.28,
+     "lo": 1162.42,
+     "hi": 1414.5,
+     "gap": 15.2,
+     "z": 0.197,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-07",
+     "spot": 1283.51,
+     "fair": 1266.53,
+     "lo": 1148.14,
+     "hi": 1397.12,
+     "gap": 16.99,
+     "z": 0.223,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-08",
+     "spot": 1323.04,
+     "fair": 1302.69,
+     "lo": 1180.92,
+     "hi": 1437.01,
+     "gap": 20.35,
+     "z": 0.26,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-09",
+     "spot": 1333.42,
+     "fair": 1347.19,
+     "lo": 1221.26,
+     "hi": 1486.1,
+     "gap": -13.77,
+     "z": -0.172,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-10",
+     "spot": 1351.33,
+     "fair": 1369.86,
+     "lo": 1241.81,
+     "hi": 1511.11,
+     "gap": -18.54,
+     "z": -0.228,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-11",
+     "spot": 1307.1,
+     "fair": 1341.67,
+     "lo": 1216.26,
+     "hi": 1480.02,
+     "gap": -34.57,
+     "z": -0.438,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-12",
+     "spot": 1305.34,
+     "fair": 1312.71,
+     "lo": 1190,
+     "hi": 1448.07,
+     "gap": -7.37,
+     "z": -0.094,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-01",
+     "spot": 1327.1,
+     "fair": 1322.77,
+     "lo": 1199.13,
+     "hi": 1459.17,
+     "gap": 4.33,
+     "z": 0.055,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-02",
+     "spot": 1331.56,
+     "fair": 1348.82,
+     "lo": 1222.74,
+     "hi": 1487.9,
+     "gap": -17.26,
+     "z": -0.216,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-03",
+     "spot": 1331.98,
+     "fair": 1347.99,
+     "lo": 1221.98,
+     "hi": 1486.98,
+     "gap": -16,
+     "z": -0.2,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-04",
+     "spot": 1369.83,
+     "fair": 1386.79,
+     "lo": 1257.16,
+     "hi": 1529.79,
+     "gap": -16.96,
+     "z": -0.206,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-05",
+     "spot": 1364.17,
+     "fair": 1373.61,
+     "lo": 1245.21,
+     "hi": 1515.25,
+     "gap": -9.44,
+     "z": -0.116,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-06",
+     "spot": 1380.63,
+     "fair": 1380.39,
+     "lo": 1251.36,
+     "hi": 1522.73,
+     "gap": 0.23,
+     "z": 0.003,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-07",
+     "spot": 1382.89,
+     "fair": 1379.56,
+     "lo": 1250.6,
+     "hi": 1521.81,
+     "gap": 3.33,
+     "z": 0.04,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-08",
+     "spot": 1351.94,
+     "fair": 1330.08,
+     "lo": 1205.75,
+     "hi": 1467.23,
+     "gap": 21.86,
+     "z": 0.273,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-09",
+     "spot": 1331.5,
+     "fair": 1298.22,
+     "lo": 1176.87,
+     "hi": 1432.09,
+     "gap": 33.28,
+     "z": 0.424,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-10",
+     "spot": 1361.64,
+     "fair": 1347.04,
+     "lo": 1221.12,
+     "hi": 1485.94,
+     "gap": 14.6,
+     "z": 0.181,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-11",
+     "spot": 1394.47,
+     "fair": 1402.27,
+     "lo": 1271.19,
+     "hi": 1546.87,
+     "gap": -7.8,
+     "z": -0.093,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-12",
+     "spot": 1438.09,
+     "fair": 1433.79,
+     "lo": 1299.77,
+     "hi": 1581.64,
+     "gap": 4.29,
+     "z": 0.05,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-01",
+     "spot": 1452.3,
+     "fair": 1474.13,
+     "lo": 1336.34,
+     "hi": 1626.14,
+     "gap": -21.83,
+     "z": -0.25,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-02",
+     "spot": 1445.44,
+     "fair": 1441.81,
+     "lo": 1307.03,
+     "hi": 1590.48,
+     "gap": 3.64,
+     "z": 0.042,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-03",
+     "spot": 1458.76,
+     "fair": 1381.22,
+     "lo": 1252.11,
+     "hi": 1523.64,
+     "gap": 77.55,
+     "z": 0.916,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-04",
+     "spot": 1442.65,
+     "fair": 1328.73,
+     "lo": 1204.53,
+     "hi": 1465.74,
+     "gap": 113.91,
+     "z": 1.379,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-05",
+     "spot": 1388.74,
+     "fair": 1318.2,
+     "lo": 1194.98,
+     "hi": 1454.13,
+     "gap": 70.54,
+     "z": 0.874,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-06",
+     "spot": 1366.26,
+     "fair": 1293.32,
+     "lo": 1172.43,
+     "hi": 1426.68,
+     "gap": 72.94,
+     "z": 0.92,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-07",
+     "spot": 1377.96,
+     "fair": 1284.8,
+     "lo": 1164.7,
+     "hi": 1417.28,
+     "gap": 93.17,
+     "z": 1.173,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-08",
+     "spot": 1390.35,
+     "fair": 1285.01,
+     "lo": 1164.89,
+     "hi": 1417.51,
+     "gap": 105.34,
+     "z": 1.321,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-09",
+     "spot": 1393.09,
+     "fair": 1268.21,
+     "lo": 1149.66,
+     "hi": 1398.98,
+     "gap": 124.88,
+     "z": 1.574,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-10",
+     "spot": 1423.82,
+     "fair": 1275.97,
+     "lo": 1156.7,
+     "hi": 1407.54,
+     "gap": 147.85,
+     "z": 1.838,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-11",
+     "spot": 1459.86,
+     "fair": 1278.55,
+     "lo": 1159.03,
+     "hi": 1410.38,
+     "gap": 181.31,
+     "z": 2.223,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-12",
+     "spot": 1466.82,
+     "fair": 1257.95,
+     "lo": 1140.36,
+     "hi": 1387.67,
+     "gap": 208.86,
+     "z": 2.575,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-01",
+     "spot": 1457.21,
+     "fair": 1257.24,
+     "lo": 1139.72,
+     "hi": 1386.88,
+     "gap": 199.97,
+     "z": 2.474,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-02",
+     "spot": 1448.23,
+     "fair": 1242.6,
+     "lo": 1126.45,
+     "hi": 1370.73,
+     "gap": 205.63,
+     "z": 2.567,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-03",
+     "spot": 1490.88,
+     "fair": 1305.65,
+     "lo": 1183.6,
+     "hi": 1440.28,
+     "gap": 185.23,
+     "z": 2.224,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-04",
+     "spot": 1481.35,
+     "fair": 1309.21,
+     "lo": 1186.83,
+     "hi": 1444.21,
+     "gap": 172.14,
+     "z": 2.071,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-05",
+     "spot": 1490.92,
+     "fair": 1300.56,
+     "lo": 1178.99,
+     "hi": 1434.67,
+     "gap": 190.36,
+     "z": 2.29,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-06",
+     "spot": 1530.14,
+     "fair": 1307.98,
+     "lo": 1185.71,
+     "hi": 1442.85,
+     "gap": 222.16,
+     "z": 2.629,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-07",
+     "spot": 1490.85,
+     "fair": 1325.43,
+     "lo": 1201.53,
+     "hi": 1462.1,
+     "gap": 165.42,
+     "z": 1.971,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-08",
+     "spot": 1402.99,
+     "fair": 1316.69,
+     "lo": 1193.61,
+     "hi": 1452.46,
+     "gap": 86.3,
+     "z": 1.064,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-09",
+     "spot": 1358.41,
+     "fair": 1356.57,
+     "lo": 1229.77,
+     "hi": 1496.45,
+     "gap": 1.84,
+     "z": 0.023,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-10",
+     "spot": 1336.51,
+     "fair": 1423.57,
+     "lo": 1290.5,
+     "hi": 1570.36,
+     "gap": -87.06,
+     "z": -1.058,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-11",
+     "spot": 1340.19,
+     "fair": 1435.18,
+     "lo": 1301.03,
+     "hi": 1583.17,
+     "gap": -94.99,
+     "z": -1.148,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-12",
+     "spot": 1329.06,
+     "fair": 1472.67,
+     "lo": 1335.01,
+     "hi": 1624.52,
+     "gap": -143.61,
+     "z": -1.72,
+     "nowcast": true,
+     "inSample": false
     }
    ]
   },
@@ -757,9 +2626,9 @@
     }
    },
    "intercept": {
-    "coef": 3.3931376140299108,
-    "se": 0.20286561542121878,
-    "tstat": 16.726036134731803
+    "coef": 3.393370706382484,
+    "se": 0.20285176777960037,
+    "tstat": 16.728327012015004
    },
    "drivers": [
     {
@@ -768,15 +2637,15 @@
      "unit": "pt",
      "transform": "log",
      "tier": "market",
-     "coef": 0.05933334862402262,
-     "se": 0.07077919723615667,
-     "tstat": 0.8382879566443135,
-     "lastDate": "2026-12-18",
+     "coef": 0.05925752751682012,
+     "se": 0.070775365010323,
+     "tstat": 0.8372620545040929,
+     "lastDate": "2026-12-21",
      "coverage": 1,
      "nowcastMonths": [],
      "sensitivity": {
       "per": "+1%",
-      "krw": 0.8206314234063834
+      "krw": 0.8197947729690305
      }
     },
     {
@@ -785,15 +2654,15 @@
      "unit": "JPY",
      "transform": "log",
      "tier": "market",
-     "coef": 0.4937566311349997,
-     "se": 0.024918263176445486,
-     "tstat": 19.815050015272877,
-     "lastDate": "2026-12-18",
+     "coef": 0.493768941251858,
+     "se": 0.02491987048934697,
+     "tstat": 19.814265947447037,
+     "lastDate": "2026-12-21",
      "coverage": 1,
      "nowcastMonths": [],
      "sensitivity": {
       "per": "+1%",
-      "krw": 6.843863007294116
+      "krw": 6.845807146230861
      }
     },
     {
@@ -802,61 +2671,61 @@
      "unit": "CNY",
      "transform": "log",
      "tier": "market",
-     "coef": 0.5570244909013127,
-     "se": 0.07989002339242163,
-     "tstat": 6.97239113531355,
-     "lastDate": "2026-12-18",
+     "coef": 0.5570529879369133,
+     "se": 0.07988896850857695,
+     "tstat": 6.972839909393843,
+     "lastDate": "2026-12-21",
      "coverage": 1,
      "nowcastMonths": [],
      "sensitivity": {
       "per": "+1%",
-      "krw": 7.723239062151066
+      "krw": 7.72563624501304
      }
     }
    ],
    "dropped": [],
    "ecm": {
-    "alpha": 0.000015158475774823848,
-    "gamma": -0.09710637125086119,
-    "gammaT": -2.7258789970007173,
+    "alpha": 0.00001509097372083702,
+    "gamma": -0.09710084590197164,
+    "gammaT": -2.725563872155312,
     "betas": [
      {
       "id": "dxy",
-      "coef": 0.2107541604911194,
-      "tstat": 1.943284530470953
+      "coef": 0.21026808075027975,
+      "tstat": 1.939303989873521
      },
      {
       "id": "usdjpy",
-      "coef": 0.24037950001894748,
-      "tstat": 3.30643516918161
+      "coef": 0.240540225739577,
+      "tstat": 3.3086322831992105
      },
      {
       "id": "usdcny",
-      "coef": 0.5986160654096996,
-      "tstat": 4.758850742019287
+      "coef": 0.598567067800539,
+      "tstat": 4.758124694928764
      }
     ],
-    "sigma": 0.01459126123236651,
-    "r2": 0.4241751118142709,
+    "sigma": 0.014591979519983415,
+    "r2": 0.4240722374063006,
     "n": 155,
-    "halfLifeMonths": 6.785546582280485,
+    "halfLifeMonths": 6.7859531117361485,
     "latest": {
      "month": "2026-12",
      "prevMonth": "2026-11",
-     "predictedChangeKrw": 15.8,
-     "actualChangeKrw": -11.4,
-     "remainingKrw": 27.2
+     "predictedChangeKrw": 16.2,
+     "actualChangeKrw": -11.1,
+     "remainingKrw": 27.3
     }
    },
    "latest": {
     "month": "2026-12",
-    "spot": 1328.76,
-    "fair": 1389.58,
-    "lo": 1314.94,
-    "hi": 1468.46,
-    "gap": -60.82,
+    "spot": 1329.06,
+    "fair": 1389.94,
+    "lo": 1315.28,
+    "hi": 1468.83,
+    "gap": -60.88,
     "gapPct": -4.38,
-    "z": -1.333,
+    "z": -1.334,
     "nowcast": false,
     "bandPosition": 0.09
    },
@@ -864,10 +2733,10 @@
     {
      "date": "2014-01",
      "spot": 1068.27,
-     "fair": 1042.68,
+     "fair": 1042.69,
      "lo": 986.68,
-     "hi": 1101.87,
-     "gap": 25.59,
+     "hi": 1101.88,
+     "gap": 25.58,
      "z": 0.722,
      "nowcast": false,
      "inSample": true
@@ -875,32 +2744,32 @@
     {
      "date": "2014-02",
      "spot": 1070.8,
-     "fair": 1035.61,
-     "lo": 979.98,
-     "hi": 1094.39,
-     "gap": 35.19,
-     "z": 0.996,
+     "fair": 1035.62,
+     "lo": 979.99,
+     "hi": 1094.4,
+     "gap": 35.18,
+     "z": 0.995,
      "nowcast": false,
      "inSample": true
     },
     {
      "date": "2014-03",
      "spot": 1070.72,
-     "fair": 1045.55,
-     "lo": 989.39,
-     "hi": 1104.9,
-     "gap": 25.17,
-     "z": 0.709,
+     "fair": 1045.56,
+     "lo": 989.4,
+     "hi": 1104.91,
+     "gap": 25.16,
+     "z": 0.708,
      "nowcast": false,
      "inSample": true
     },
     {
      "date": "2014-04",
      "spot": 1043.48,
-     "fair": 1051.29,
-     "lo": 994.82,
-     "hi": 1110.96,
-     "gap": -7.81,
+     "fair": 1051.3,
+     "lo": 994.83,
+     "hi": 1110.97,
+     "gap": -7.82,
      "z": -0.222,
      "nowcast": false,
      "inSample": true
@@ -908,10 +2777,10 @@
     {
      "date": "2014-05",
      "spot": 1024.69,
-     "fair": 1048.67,
-     "lo": 992.34,
-     "hi": 1108.19,
-     "gap": -23.98,
+     "fair": 1048.68,
+     "lo": 992.35,
+     "hi": 1108.21,
+     "gap": -23.99,
      "z": -0.689,
      "nowcast": false,
      "inSample": true
@@ -919,10 +2788,10 @@
     {
      "date": "2014-06",
      "spot": 1019.28,
-     "fair": 1049.94,
-     "lo": 993.54,
-     "hi": 1109.54,
-     "gap": -30.66,
+     "fair": 1049.95,
+     "lo": 993.55,
+     "hi": 1109.55,
+     "gap": -30.67,
      "z": -0.883,
      "nowcast": false,
      "inSample": true
@@ -930,10 +2799,10 @@
     {
      "date": "2014-07",
      "spot": 1020.99,
-     "fair": 1045.32,
+     "fair": 1045.33,
      "lo": 989.18,
-     "hi": 1104.66,
-     "gap": -24.33,
+     "hi": 1104.67,
+     "gap": -24.34,
      "z": -0.702,
      "nowcast": false,
      "inSample": true
@@ -941,10 +2810,10 @@
     {
      "date": "2014-08",
      "spot": 1024.42,
-     "fair": 1048.44,
+     "fair": 1048.45,
      "lo": 992.13,
-     "hi": 1107.95,
-     "gap": -24.02,
+     "hi": 1107.96,
+     "gap": -24.03,
      "z": -0.691,
      "nowcast": false,
      "inSample": true
@@ -955,7 +2824,7 @@
      "fair": 1070.27,
      "lo": 1012.78,
      "hi": 1131.02,
-     "gap": -34.59,
+     "gap": -34.6,
      "z": -0.979,
      "nowcast": false,
      "inSample": true
@@ -963,10 +2832,10 @@
     {
      "date": "2014-10",
      "spot": 1061.55,
-     "fair": 1073.45,
+     "fair": 1073.46,
      "lo": 1015.8,
      "hi": 1134.39,
-     "gap": -11.9,
+     "gap": -11.91,
      "z": -0.332,
      "nowcast": false,
      "inSample": true
@@ -974,9 +2843,9 @@
     {
      "date": "2014-11",
      "spot": 1098.74,
-     "fair": 1115,
-     "lo": 1055.11,
-     "hi": 1178.29,
+     "fair": 1115.01,
+     "lo": 1055.12,
+     "hi": 1178.3,
      "gap": -16.26,
      "z": -0.438,
      "nowcast": false,
@@ -998,7 +2867,7 @@
      "spot": 1089.44,
      "fair": 1137.66,
      "lo": 1076.55,
-     "hi": 1202.23,
+     "hi": 1202.24,
      "gap": -48.21,
      "z": -1.29,
      "nowcast": false,
@@ -1007,7 +2876,7 @@
     {
      "date": "2015-02",
      "spot": 1101.81,
-     "fair": 1144.05,
+     "fair": 1144.04,
      "lo": 1082.59,
      "hi": 1208.98,
      "gap": -42.24,
@@ -1018,9 +2887,9 @@
     {
      "date": "2015-03",
      "spot": 1112.91,
-     "fair": 1153.03,
+     "fair": 1153.02,
      "lo": 1091.09,
-     "hi": 1218.48,
+     "hi": 1218.47,
      "gap": -40.11,
      "z": -1.055,
      "nowcast": false,
@@ -1029,10 +2898,10 @@
     {
      "date": "2015-04",
      "spot": 1085.81,
-     "fair": 1145.88,
-     "lo": 1084.33,
+     "fair": 1145.87,
+     "lo": 1084.32,
      "hi": 1210.92,
-     "gap": -60.07,
+     "gap": -60.06,
      "z": -1.604,
      "nowcast": false,
      "inSample": true
@@ -1041,7 +2910,7 @@
      "date": "2015-05",
      "spot": 1094.48,
      "fair": 1150.07,
-     "lo": 1088.3,
+     "lo": 1088.29,
      "hi": 1215.35,
      "gap": -55.59,
      "z": -1.476,
@@ -1064,7 +2933,7 @@
      "spot": 1146.63,
      "fair": 1163.57,
      "lo": 1101.07,
-     "hi": 1229.62,
+     "hi": 1229.61,
      "gap": -16.93,
      "z": -0.437,
      "nowcast": false,
@@ -1077,7 +2946,7 @@
      "lo": 1112.36,
      "hi": 1242.23,
      "gap": 3.54,
-     "z": 0.089,
+     "z": 0.09,
      "nowcast": false,
      "inSample": true
     },
@@ -1095,8 +2964,8 @@
     {
      "date": "2015-10",
      "spot": 1144.71,
-     "fair": 1161.34,
-     "lo": 1098.96,
+     "fair": 1161.33,
+     "lo": 1098.95,
      "hi": 1227.26,
      "gap": -16.63,
      "z": -0.43,
@@ -1107,9 +2976,9 @@
      "date": "2015-11",
      "spot": 1154.32,
      "fair": 1178.07,
-     "lo": 1114.8,
-     "hi": 1244.95,
-     "gap": -23.76,
+     "lo": 1114.79,
+     "hi": 1244.94,
+     "gap": -23.75,
      "z": -0.607,
      "nowcast": false,
      "inSample": true
@@ -1118,7 +2987,7 @@
      "date": "2015-12",
      "spot": 1174.49,
      "fair": 1181.85,
-     "lo": 1118.37,
+     "lo": 1118.36,
      "hi": 1248.93,
      "gap": -7.36,
      "z": -0.186,
@@ -1175,7 +3044,7 @@
      "fair": 1123.73,
      "lo": 1063.37,
      "hi": 1187.52,
-     "gap": 51.76,
+     "gap": 51.77,
      "z": 1.342,
      "nowcast": false,
      "inSample": true
@@ -1183,7 +3052,7 @@
     {
      "date": "2016-06",
      "spot": 1167.23,
-     "fair": 1111.91,
+     "fair": 1111.9,
      "lo": 1052.18,
      "hi": 1175.02,
      "gap": 55.32,
@@ -1195,7 +3064,7 @@
      "date": "2016-07",
      "spot": 1142.01,
      "fair": 1113.98,
-     "lo": 1054.15,
+     "lo": 1054.14,
      "hi": 1177.21,
      "gap": 28.03,
      "z": 0.74,
@@ -1217,7 +3086,7 @@
      "date": "2016-09",
      "spot": 1109.63,
      "fair": 1100.91,
-     "lo": 1041.78,
+     "lo": 1041.77,
      "hi": 1163.4,
      "gap": 8.72,
      "z": 0.235,
@@ -1228,9 +3097,9 @@
      "date": "2016-10",
      "spot": 1127.46,
      "fair": 1118.05,
-     "lo": 1058,
+     "lo": 1057.99,
      "hi": 1181.51,
-     "gap": 9.4,
+     "gap": 9.41,
      "z": 0.25,
      "nowcast": false,
      "inSample": true
@@ -1238,10 +3107,10 @@
     {
      "date": "2016-11",
      "spot": 1163.99,
-     "fair": 1153.85,
-     "lo": 1091.87,
+     "fair": 1153.84,
+     "lo": 1091.86,
      "hi": 1219.34,
-     "gap": 10.14,
+     "gap": 10.15,
      "z": 0.261,
      "nowcast": false,
      "inSample": true
@@ -1249,7 +3118,7 @@
     {
      "date": "2016-12",
      "spot": 1184.35,
-     "fair": 1203.36,
+     "fair": 1203.35,
      "lo": 1138.72,
      "hi": 1271.66,
      "gap": -19,
@@ -1260,8 +3129,8 @@
     {
      "date": "2017-01",
      "spot": 1181.94,
-     "fair": 1195.03,
-     "lo": 1130.84,
+     "fair": 1195.02,
+     "lo": 1130.83,
      "hi": 1262.86,
      "gap": -13.08,
      "z": -0.328,
@@ -1271,7 +3140,7 @@
     {
      "date": "2017-02",
      "spot": 1142.48,
-     "fair": 1181.19,
+     "fair": 1181.18,
      "lo": 1117.74,
      "hi": 1248.23,
      "gap": -38.71,
@@ -1283,7 +3152,7 @@
      "date": "2017-03",
      "spot": 1133.77,
      "fair": 1183.82,
-     "lo": 1120.24,
+     "lo": 1120.23,
      "hi": 1251.02,
      "gap": -50.05,
      "z": -1.287,
@@ -1294,9 +3163,9 @@
      "date": "2017-04",
      "spot": 1133.72,
      "fair": 1169.01,
-     "lo": 1106.22,
+     "lo": 1106.21,
      "hi": 1235.36,
-     "gap": -35.29,
+     "gap": -35.28,
      "z": -0.913,
      "nowcast": false,
      "inSample": true
@@ -1340,7 +3209,7 @@
      "fair": 1140.89,
      "lo": 1079.61,
      "hi": 1205.65,
-     "gap": -9.35,
+     "gap": -9.36,
      "z": -0.245,
      "nowcast": false,
      "inSample": true
@@ -1348,7 +3217,7 @@
     {
      "date": "2017-09",
      "spot": 1132.17,
-     "fair": 1134.84,
+     "fair": 1134.85,
      "lo": 1073.89,
      "hi": 1199.26,
      "gap": -2.68,
@@ -1414,7 +3283,7 @@
     {
      "date": "2018-03",
      "spot": 1071.65,
-     "fair": 1085.85,
+     "fair": 1085.86,
      "lo": 1027.53,
      "hi": 1147.49,
      "gap": -14.2,
@@ -1428,7 +3297,7 @@
      "fair": 1092.11,
      "lo": 1033.45,
      "hi": 1154.1,
-     "gap": -22.6,
+     "gap": -22.61,
      "z": -0.623,
      "nowcast": false,
      "inSample": true
@@ -1483,7 +3352,7 @@
      "fair": 1170.44,
      "lo": 1107.57,
      "hi": 1236.88,
-     "gap": -50.35,
+     "gap": -50.36,
      "z": -1.31,
      "nowcast": false,
      "inSample": true
@@ -1516,7 +3385,7 @@
      "fair": 1176.8,
      "lo": 1113.59,
      "hi": 1243.6,
-     "gap": -54.08,
+     "gap": -54.07,
      "z": -1.401,
      "nowcast": false,
      "inSample": true
@@ -1535,7 +3404,7 @@
     {
      "date": "2019-02",
      "spot": 1122.65,
-     "fair": 1152.25,
+     "fair": 1152.24,
      "lo": 1090.35,
      "hi": 1217.65,
      "gap": -29.6,
@@ -1546,8 +3415,8 @@
     {
      "date": "2019-03",
      "spot": 1132.21,
-     "fair": 1154.25,
-     "lo": 1092.25,
+     "fair": 1154.24,
+     "lo": 1092.24,
      "hi": 1219.76,
      "gap": -22.03,
      "z": -0.574,
@@ -1568,7 +3437,7 @@
     {
      "date": "2019-05",
      "spot": 1184.86,
-     "fair": 1162.51,
+     "fair": 1162.5,
      "lo": 1100.06,
      "hi": 1228.49,
      "gap": 22.35,
@@ -1591,9 +3460,9 @@
      "date": "2019-07",
      "spot": 1176.93,
      "fair": 1154.76,
-     "lo": 1092.74,
+     "lo": 1092.73,
      "hi": 1220.31,
-     "gap": 22.16,
+     "gap": 22.17,
      "z": 0.566,
      "nowcast": false,
      "inSample": true
@@ -1613,9 +3482,9 @@
      "date": "2019-09",
      "spot": 1195.07,
      "fair": 1173.93,
-     "lo": 1110.88,
-     "hi": 1240.57,
-     "gap": 21.13,
+     "lo": 1110.87,
+     "hi": 1240.56,
+     "gap": 21.14,
      "z": 0.532,
      "nowcast": false,
      "inSample": true
@@ -1624,7 +3493,7 @@
      "date": "2019-10",
      "spot": 1184.1,
      "fair": 1175.41,
-     "lo": 1112.28,
+     "lo": 1112.27,
      "hi": 1242.13,
      "gap": 8.69,
      "z": 0.22,
@@ -1649,14 +3518,14 @@
      "lo": 1109.49,
      "hi": 1239.02,
      "gap": 2.9,
-     "z": 0.073,
+     "z": 0.074,
      "nowcast": false,
      "inSample": true
     },
     {
      "date": "2020-01",
      "spot": 1167.67,
-     "fair": 1164.89,
+     "fair": 1164.88,
      "lo": 1102.31,
      "hi": 1231.01,
      "gap": 2.79,
@@ -1667,10 +3536,10 @@
     {
      "date": "2020-02",
      "spot": 1195.43,
-     "fair": 1176.85,
+     "fair": 1176.84,
      "lo": 1113.63,
      "hi": 1243.65,
-     "gap": 18.58,
+     "gap": 18.59,
      "z": 0.467,
      "nowcast": false,
      "inSample": true
@@ -1680,8 +3549,8 @@
      "spot": 1218.8,
      "fair": 1165.46,
      "lo": 1102.86,
-     "hi": 1231.62,
-     "gap": 53.33,
+     "hi": 1231.61,
+     "gap": 53.34,
      "z": 1.333,
      "nowcast": false,
      "inSample": true
@@ -1701,7 +3570,7 @@
      "date": "2020-05",
      "spot": 1229.53,
      "fair": 1172.23,
-     "lo": 1109.27,
+     "lo": 1109.26,
      "hi": 1238.77,
      "gap": 57.3,
      "z": 1.422,
@@ -1737,7 +3606,7 @@
      "lo": 1083.36,
      "hi": 1209.84,
      "gap": 41.68,
-     "z": 1.066,
+     "z": 1.065,
      "nowcast": false,
      "inSample": true
     },
@@ -1746,7 +3615,7 @@
      "spot": 1177.57,
      "fair": 1131.96,
      "lo": 1071.16,
-     "hi": 1196.21,
+     "hi": 1196.22,
      "gap": 45.61,
      "z": 1.177,
      "nowcast": false,
@@ -1810,10 +3679,10 @@
     {
      "date": "2021-03",
      "spot": 1130.85,
-     "fair": 1118.97,
+     "fair": 1118.98,
      "lo": 1058.87,
      "hi": 1182.49,
-     "gap": 11.88,
+     "gap": 11.87,
      "z": 0.315,
      "nowcast": false,
      "inSample": true
@@ -1821,10 +3690,10 @@
     {
      "date": "2021-04",
      "spot": 1116.95,
-     "fair": 1120.19,
+     "fair": 1120.2,
      "lo": 1060.03,
      "hi": 1183.78,
-     "gap": -3.24,
+     "gap": -3.25,
      "z": -0.086,
      "nowcast": false,
      "inSample": true
@@ -1834,8 +3703,8 @@
      "spot": 1123.41,
      "fair": 1112.2,
      "lo": 1052.46,
-     "hi": 1175.33,
-     "gap": 11.21,
+     "hi": 1175.34,
+     "gap": 11.2,
      "z": 0.299,
      "nowcast": false,
      "inSample": true
@@ -1943,8 +3812,8 @@
      "date": "2022-03",
      "spot": 1221.27,
      "fair": 1156.09,
-     "lo": 1094,
-     "hi": 1221.72,
+     "lo": 1093.99,
+     "hi": 1221.71,
      "gap": 65.18,
      "z": 1.634,
      "nowcast": false,
@@ -1954,9 +3823,9 @@
      "date": "2022-04",
      "spot": 1236.58,
      "fair": 1203.34,
-     "lo": 1138.71,
-     "hi": 1271.65,
-     "gap": 33.24,
+     "lo": 1138.7,
+     "hi": 1271.64,
+     "gap": 33.25,
      "z": 0.812,
      "nowcast": false,
      "inSample": true
@@ -1964,7 +3833,7 @@
     {
      "date": "2022-05",
      "spot": 1266.91,
-     "fair": 1244.08,
+     "fair": 1244.07,
      "lo": 1177.25,
      "hi": 1314.69,
      "gap": 22.84,
@@ -1975,8 +3844,8 @@
     {
      "date": "2022-06",
      "spot": 1279.29,
-     "fair": 1269.09,
-     "lo": 1200.92,
+     "fair": 1269.08,
+     "lo": 1200.91,
      "hi": 1341.12,
      "gap": 10.21,
      "z": 0.239,
@@ -1986,10 +3855,10 @@
     {
      "date": "2022-07",
      "spot": 1308.64,
-     "fair": 1288.21,
+     "fair": 1288.2,
      "lo": 1219.01,
-     "hi": 1361.33,
-     "gap": 20.43,
+     "hi": 1361.32,
+     "gap": 20.44,
      "z": 0.469,
      "nowcast": false,
      "inSample": true
@@ -1997,21 +3866,21 @@
     {
      "date": "2022-08",
      "spot": 1321.13,
-     "fair": 1288.01,
-     "lo": 1218.82,
-     "hi": 1361.12,
-     "gap": 33.12,
-     "z": 0.756,
+     "fair": 1288,
+     "lo": 1218.81,
+     "hi": 1361.11,
+     "gap": 33.13,
+     "z": 0.757,
      "nowcast": false,
      "inSample": true
     },
     {
      "date": "2022-09",
      "spot": 1395.46,
-     "fair": 1350.37,
-     "lo": 1277.84,
-     "hi": 1427.02,
-     "gap": 45.09,
+     "fair": 1350.36,
+     "lo": 1277.83,
+     "hi": 1427.01,
+     "gap": 45.1,
      "z": 0.979,
      "nowcast": false,
      "inSample": true
@@ -2019,10 +3888,10 @@
     {
      "date": "2022-10",
      "spot": 1428.45,
-     "fair": 1390.42,
-     "lo": 1315.74,
-     "hi": 1469.35,
-     "gap": 38.02,
+     "fair": 1390.41,
+     "lo": 1315.73,
+     "hi": 1469.34,
+     "gap": 38.03,
      "z": 0.804,
      "nowcast": false,
      "inSample": true
@@ -2031,8 +3900,8 @@
      "date": "2022-11",
      "spot": 1357.58,
      "fair": 1362.09,
-     "lo": 1288.93,
-     "hi": 1439.41,
+     "lo": 1288.92,
+     "hi": 1439.4,
      "gap": -4.51,
      "z": -0.099,
      "nowcast": false,
@@ -2041,10 +3910,10 @@
     {
      "date": "2022-12",
      "spot": 1294.44,
-     "fair": 1303.16,
+     "fair": 1303.15,
      "lo": 1233.16,
      "hi": 1377.13,
-     "gap": -8.72,
+     "gap": -8.71,
      "z": -0.2,
      "nowcast": false,
      "inSample": true
@@ -2052,9 +3921,9 @@
     {
      "date": "2023-01",
      "spot": 1245.75,
-     "fair": 1262.43,
-     "lo": 1194.62,
-     "hi": 1334.09,
+     "fair": 1262.42,
+     "lo": 1194.61,
+     "hi": 1334.08,
      "gap": -16.67,
      "z": -0.396,
      "nowcast": false,
@@ -2063,9 +3932,9 @@
     {
      "date": "2023-02",
      "spot": 1277.71,
-     "fair": 1278.5,
+     "fair": 1278.49,
      "lo": 1209.82,
-     "hi": 1351.07,
+     "hi": 1351.06,
      "gap": -0.79,
      "z": -0.018,
      "nowcast": false,
@@ -2074,8 +3943,8 @@
     {
      "date": "2023-03",
      "spot": 1306.13,
-     "fair": 1288.08,
-     "lo": 1218.89,
+     "fair": 1288.07,
+     "lo": 1218.88,
      "hi": 1361.19,
      "gap": 18.06,
      "z": 0.415,
@@ -2086,8 +3955,8 @@
      "date": "2023-04",
      "spot": 1323.94,
      "fair": 1285.97,
-     "lo": 1216.9,
-     "hi": 1358.97,
+     "lo": 1216.89,
+     "hi": 1358.96,
      "gap": 37.97,
      "z": 0.867,
      "nowcast": false,
@@ -2184,7 +4053,7 @@
     {
      "date": "2024-01",
      "spot": 1327.1,
-     "fair": 1375.98,
+     "fair": 1375.97,
      "lo": 1302.07,
      "hi": 1454.08,
      "gap": -48.88,
@@ -2198,7 +4067,7 @@
      "fair": 1394.39,
      "lo": 1319.49,
      "hi": 1473.54,
-     "gap": -62.84,
+     "gap": -62.83,
      "z": -1.374,
      "nowcast": false,
      "inSample": true
@@ -2239,7 +4108,7 @@
     {
      "date": "2024-06",
      "spot": 1380.63,
-     "fair": 1440.01,
+     "fair": 1440,
      "lo": 1362.66,
      "hi": 1521.74,
      "gap": -59.38,
@@ -2297,7 +4166,7 @@
      "fair": 1416.02,
      "lo": 1339.96,
      "hi": 1496.4,
-     "gap": -21.55,
+     "gap": -21.54,
      "z": -0.457,
      "nowcast": false,
      "inSample": true
@@ -2306,8 +4175,8 @@
      "date": "2024-12",
      "spot": 1438.09,
      "fair": 1425.74,
-     "lo": 1349.16,
-     "hi": 1506.67,
+     "lo": 1349.15,
+     "hi": 1506.66,
      "gap": 12.35,
      "z": 0.257,
      "nowcast": false,
@@ -2318,7 +4187,7 @@
      "spot": 1452.3,
      "fair": 1440.97,
      "lo": 1363.57,
-     "hi": 1522.77,
+     "hi": 1522.76,
      "gap": 11.33,
      "z": 0.233,
      "nowcast": false,
@@ -2330,7 +4199,7 @@
      "fair": 1416.61,
      "lo": 1340.52,
      "hi": 1497.02,
-     "gap": 28.83,
+     "gap": 28.84,
      "z": 0.6,
      "nowcast": false,
      "inSample": true
@@ -2340,7 +4209,7 @@
      "spot": 1458.76,
      "fair": 1398.99,
      "lo": 1323.85,
-     "hi": 1478.41,
+     "hi": 1478.4,
      "gap": 59.77,
      "z": 1.246,
      "nowcast": false,
@@ -2372,7 +4241,7 @@
      "date": "2025-06",
      "spot": 1366.26,
      "fair": 1365.88,
-     "lo": 1292.51,
+     "lo": 1292.52,
      "hi": 1443.41,
      "gap": 0.38,
      "z": 0.008,
@@ -2385,7 +4254,7 @@
      "fair": 1375.22,
      "lo": 1301.35,
      "hi": 1453.28,
-     "gap": 2.75,
+     "gap": 2.74,
      "z": 0.059,
      "nowcast": false,
      "inSample": true
@@ -2395,7 +4264,7 @@
      "spot": 1390.35,
      "fair": 1379.37,
      "lo": 1305.28,
-     "hi": 1457.66,
+     "hi": 1457.67,
      "gap": 10.98,
      "z": 0.236,
      "nowcast": false,
@@ -2405,9 +4274,9 @@
      "date": "2025-09",
      "spot": 1393.09,
      "fair": 1374.59,
-     "lo": 1300.75,
-     "hi": 1452.61,
-     "gap": 18.5,
+     "lo": 1300.76,
+     "hi": 1452.62,
+     "gap": 18.49,
      "z": 0.398,
      "nowcast": false,
      "inSample": true
@@ -2429,17 +4298,17 @@
      "fair": 1406.87,
      "lo": 1331.3,
      "hi": 1486.73,
-     "gap": 52.99,
-     "z": 1.102,
+     "gap": 52.98,
+     "z": 1.101,
      "nowcast": false,
      "inSample": true
     },
     {
      "date": "2025-12",
      "spot": 1466.82,
-     "fair": 1402.52,
+     "fair": 1402.53,
      "lo": 1327.19,
-     "hi": 1482.13,
+     "hi": 1482.14,
      "gap": 64.29,
      "z": 1.335,
      "nowcast": false,
@@ -2452,7 +4321,7 @@
      "lo": 1322.48,
      "hi": 1476.88,
      "gap": 59.66,
-     "z": 1.246,
+     "z": 1.245,
      "nowcast": false,
      "inSample": true
     },
@@ -2461,8 +4330,8 @@
      "spot": 1448.23,
      "fair": 1383.15,
      "lo": 1308.86,
-     "hi": 1461.66,
-     "gap": 65.08,
+     "hi": 1461.67,
+     "gap": 65.07,
      "z": 1.37,
      "nowcast": false,
      "inSample": true
@@ -2470,10 +4339,10 @@
     {
      "date": "2026-03",
      "spot": 1490.88,
-     "fair": 1398.88,
+     "fair": 1398.89,
      "lo": 1323.75,
      "hi": 1478.29,
-     "gap": 92,
+     "gap": 91.99,
      "z": 1.898,
      "nowcast": false,
      "inSample": true
@@ -2484,7 +4353,7 @@
      "fair": 1392.95,
      "lo": 1318.13,
      "hi": 1472.02,
-     "gap": 88.4,
+     "gap": 88.39,
      "z": 1.833,
      "nowcast": false,
      "inSample": true
@@ -2516,8 +4385,8 @@
      "spot": 1490.85,
      "fair": 1403.05,
      "lo": 1327.69,
-     "hi": 1482.69,
-     "gap": 87.8,
+     "hi": 1482.7,
+     "gap": 87.79,
      "z": 1.808,
      "nowcast": false,
      "inSample": true
@@ -2559,7 +4428,7 @@
      "date": "2026-11",
      "spot": 1340.19,
      "fair": 1377.06,
-     "lo": 1303.1,
+     "lo": 1303.09,
      "hi": 1455.23,
      "gap": -36.88,
      "z": -0.809,
@@ -2568,12 +4437,12 @@
     },
     {
      "date": "2026-12",
-     "spot": 1328.76,
-     "fair": 1389.58,
-     "lo": 1314.94,
-     "hi": 1468.46,
-     "gap": -60.82,
-     "z": -1.333,
+     "spot": 1329.06,
+     "fair": 1389.94,
+     "lo": 1315.28,
+     "hi": 1468.83,
+     "gap": -60.88,
+     "z": -1.334,
      "nowcast": false,
      "inSample": true
     }
@@ -2582,25 +4451,3924 @@
   "joint": {
    "id": "joint",
    "name": "결합 회귀 (참고)",
-   "ok": false,
-   "reason": "required driver(s) unusable: spread10y",
-   "dropped": [
+   "description": "모든 드라이버를 한 회귀식에 투입. 표본내 적합은 높지만 표본외 예측이 약해 참고용",
+   "ok": true,
+   "sample": {
+    "start": "2014-12",
+    "end": "2026-11",
+    "n": 144
+   },
+   "ci": {
+    "level": 0.9,
+    "z": 1.6449
+   },
+   "stats": {
+    "r2": 0.8971,
+    "sigma": 0.03182,
+    "sigmaPct": 3.18,
+    "bandHalfWidthPct": 5.23
+   },
+   "oos": {
+    "minTrainMonths": 60,
+    "blockMonths": 12,
+    "longRun": {
+     "n": 95,
+     "sigmaPct": 5.81
+    },
+    "ecm": {
+     "n": 95,
+     "rmseKrw": 30.5,
+     "naiveRmseKrw": 26.8,
+     "skill": -0.139,
+     "hitRate": 0.547
+    }
+   },
+   "intercept": {
+    "coef": 3.0783683879212163,
+    "se": 0.3363665418265629,
+    "tstat": 9.151826965918872
+   },
+   "drivers": [
     {
      "id": "spread10y",
-     "reason": "no data"
+     "name": "한미 10년물 금리차 (US−KR)",
+     "unit": "%p",
+     "transform": "level",
+     "tier": "fundamental",
+     "coef": -0.03037009869535723,
+     "se": 0.006586782321879598,
+     "tstat": -4.610763983269276,
+     "lastDate": "2026-11-01",
+     "coverage": 1,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10bp",
+      "krw": -4.27374723857397
+     }
+    },
+    {
+     "id": "dxy",
+     "name": "달러인덱스 (DXY, ECB 환율로 산출)",
+     "unit": "pt",
+     "transform": "log",
+     "tier": "market",
+     "coef": -0.036827624833676964,
+     "se": 0.09909499095776632,
+     "tstat": -0.3716396205068798,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": -0.5163612013891591
+     }
     },
     {
      "id": "brent",
-     "reason": "no data"
+     "name": "브렌트유",
+     "unit": "USD/bbl",
+     "transform": "log",
+     "tier": "fundamental",
+     "coef": -0.010272466522451396,
+     "se": 0.011033536051594156,
+     "tstat": -0.9310221559449385,
+     "lastDate": "2026-12-15",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": -0.14404958187176728
+     }
+    },
+    {
+     "id": "kr_trade",
+     "name": "한국 무역수지 12개월 누적 (OECD IMTS, 십억달러)",
+     "unit": "십억달러",
+     "transform": "roll12",
+     "tier": "fundamental",
+     "coef": 0.00011325694274733067,
+     "se": 0.00005260321801137286,
+     "tstat": 2.153042095691644,
+     "lastDate": "2026-11-01",
+     "coverage": 0.929,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10 십억달러",
+      "krw": 1.5971022921992812
+     }
+    },
+    {
+     "id": "usdjpy",
+     "name": "달러/엔",
+     "unit": "JPY",
+     "transform": "log",
+     "tier": "market",
+     "coef": 0.5683792697115422,
+     "se": 0.03363245223472226,
+     "tstat": 16.89972725583017,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 7.993304563671811
+     }
+    },
+    {
+     "id": "usdcny",
+     "name": "달러/위안",
+     "unit": "CNY",
+     "transform": "log",
+     "tier": "market",
+     "coef": 0.7865361654148728,
+     "se": 0.09887214067574984,
+     "tstat": 7.955083808636347,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 11.073342326593922
+     }
+    }
+   ],
+   "dropped": [],
+   "ecm": {
+    "alpha": 0.001155887044668111,
+    "gamma": -0.12125366602487467,
+    "gammaT": -2.9981446597212904,
+    "betas": [
+     {
+      "id": "spread10y",
+      "coef": -0.03505331801266724,
+      "tstat": -3.232610591020161
+     },
+     {
+      "id": "dxy",
+      "coef": 0.2512856775571642,
+      "tstat": 2.2338109507780106
+     },
+     {
+      "id": "brent",
+      "coef": 0.0022023479102661614,
+      "tstat": 0.20522001773655862
+     },
+     {
+      "id": "kr_trade",
+      "coef": -0.00024231595793971513,
+      "tstat": -1.6361518252056746
+     },
+     {
+      "id": "usdjpy",
+      "coef": 0.26940017581697584,
+      "tstat": 3.4719714386393656
+     },
+     {
+      "id": "usdcny",
+      "coef": 0.6464195564820917,
+      "tstat": 4.822208423621295
+     }
+    ],
+    "sigma": 0.014145922278554305,
+    "r2": 0.48503622482074904,
+    "n": 143,
+    "halfLifeMonths": 5.362467132749124,
+    "latest": {
+     "month": "2026-12",
+     "prevMonth": "2026-11",
+     "predictedChangeKrw": 22.9,
+     "actualChangeKrw": -11.1,
+     "remainingKrw": 34
+    }
+   },
+   "latest": {
+    "month": "2026-12",
+    "spot": 1329.06,
+    "fair": 1409.36,
+    "lo": 1337.5,
+    "hi": 1485.09,
+    "gap": -80.3,
+    "gapPct": -5.7,
+    "z": -1.844,
+    "nowcast": true,
+    "bandPosition": -0.057
+   },
+   "series": [
+    {
+     "date": "2014-01",
+     "spot": 1068.27,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-02",
+     "spot": 1070.8,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-03",
+     "spot": 1070.72,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-04",
+     "spot": 1043.48,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-05",
+     "spot": 1024.69,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-06",
+     "spot": 1019.28,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-07",
+     "spot": 1020.99,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-08",
+     "spot": 1024.42,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-09",
+     "spot": 1035.67,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-10",
+     "spot": 1061.55,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-11",
+     "spot": 1098.74,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-12",
+     "spot": 1102.86,
+     "fair": 1143.42,
+     "lo": 1085.11,
+     "hi": 1204.86,
+     "gap": -40.56,
+     "z": -1.135,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-01",
+     "spot": 1089.44,
+     "fair": 1146.28,
+     "lo": 1087.83,
+     "hi": 1207.88,
+     "gap": -56.84,
+     "z": -1.598,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-02",
+     "spot": 1101.81,
+     "fair": 1145.41,
+     "lo": 1087,
+     "hi": 1206.95,
+     "gap": -43.6,
+     "z": -1.22,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-03",
+     "spot": 1112.91,
+     "fair": 1147.52,
+     "lo": 1089.01,
+     "hi": 1209.18,
+     "gap": -34.61,
+     "z": -0.962,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-04",
+     "spot": 1085.81,
+     "fair": 1138.36,
+     "lo": 1080.32,
+     "hi": 1199.53,
+     "gap": -52.55,
+     "z": -1.485,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-05",
+     "spot": 1094.48,
+     "fair": 1147.37,
+     "lo": 1088.87,
+     "hi": 1209.02,
+     "gap": -52.89,
+     "z": -1.483,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-06",
+     "spot": 1113.7,
+     "fair": 1157.53,
+     "lo": 1098.5,
+     "hi": 1219.72,
+     "gap": -43.83,
+     "z": -1.213,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-07",
+     "spot": 1146.63,
+     "fair": 1157.82,
+     "lo": 1098.78,
+     "hi": 1220.03,
+     "gap": -11.19,
+     "z": -0.305,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-08",
+     "spot": 1179.04,
+     "fair": 1178.77,
+     "lo": 1118.66,
+     "hi": 1242.1,
+     "gap": 0.27,
+     "z": 0.007,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-09",
+     "spot": 1185.25,
+     "fair": 1164.07,
+     "lo": 1104.71,
+     "hi": 1226.62,
+     "gap": 21.18,
+     "z": 0.567,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-10",
+     "spot": 1144.71,
+     "fair": 1159.49,
+     "lo": 1100.37,
+     "hi": 1221.79,
+     "gap": -14.79,
+     "z": -0.403,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-11",
+     "spot": 1154.32,
+     "fair": 1175.79,
+     "lo": 1115.84,
+     "hi": 1238.97,
+     "gap": -21.48,
+     "z": -0.579,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-12",
+     "spot": 1174.49,
+     "fair": 1183.14,
+     "lo": 1122.81,
+     "hi": 1246.71,
+     "gap": -8.65,
+     "z": -0.231,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-01",
+     "spot": 1204.03,
+     "fair": 1182.95,
+     "lo": 1122.63,
+     "hi": 1246.51,
+     "gap": 21.08,
+     "z": 0.555,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-02",
+     "spot": 1216.89,
+     "fair": 1164.27,
+     "lo": 1104.9,
+     "hi": 1226.82,
+     "gap": 52.62,
+     "z": 1.389,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-03",
+     "spot": 1184.98,
+     "fair": 1143.26,
+     "lo": 1084.96,
+     "hi": 1204.69,
+     "gap": 41.72,
+     "z": 1.127,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-04",
+     "spot": 1146.98,
+     "fair": 1121.29,
+     "lo": 1064.11,
+     "hi": 1181.54,
+     "gap": 25.69,
+     "z": 0.712,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-05",
+     "spot": 1175.5,
+     "fair": 1122.35,
+     "lo": 1065.12,
+     "hi": 1182.65,
+     "gap": 53.15,
+     "z": 1.454,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-06",
+     "spot": 1167.23,
+     "fair": 1109.54,
+     "lo": 1052.96,
+     "hi": 1169.16,
+     "gap": 57.69,
+     "z": 1.593,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-07",
+     "spot": 1142.01,
+     "fair": 1110.17,
+     "lo": 1053.56,
+     "hi": 1169.82,
+     "gap": 31.85,
+     "z": 0.889,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-08",
+     "spot": 1110.92,
+     "fair": 1087.84,
+     "lo": 1032.37,
+     "hi": 1146.29,
+     "gap": 23.08,
+     "z": 0.66,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-09",
+     "spot": 1109.63,
+     "fair": 1095.2,
+     "lo": 1039.35,
+     "hi": 1154.04,
+     "gap": 14.43,
+     "z": 0.412,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-10",
+     "spot": 1127.46,
+     "fair": 1111.2,
+     "lo": 1054.54,
+     "hi": 1170.91,
+     "gap": 16.26,
+     "z": 0.456,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-11",
+     "spot": 1163.99,
+     "fair": 1153.21,
+     "lo": 1094.41,
+     "hi": 1215.18,
+     "gap": 10.78,
+     "z": 0.292,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-12",
+     "spot": 1184.35,
+     "fair": 1201.57,
+     "lo": 1140.3,
+     "hi": 1266.13,
+     "gap": -17.22,
+     "z": -0.454,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-01",
+     "spot": 1181.94,
+     "fair": 1191.86,
+     "lo": 1131.09,
+     "hi": 1255.9,
+     "gap": -9.92,
+     "z": -0.263,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-02",
+     "spot": 1142.48,
+     "fair": 1178.59,
+     "lo": 1118.49,
+     "hi": 1241.92,
+     "gap": -36.11,
+     "z": -0.978,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-03",
+     "spot": 1133.77,
+     "fair": 1182.17,
+     "lo": 1121.89,
+     "hi": 1245.69,
+     "gap": -48.4,
+     "z": -1.314,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-04",
+     "spot": 1133.72,
+     "fair": 1171.51,
+     "lo": 1111.77,
+     "hi": 1234.46,
+     "gap": -37.79,
+     "z": -1.031,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-05",
+     "spot": 1126.01,
+     "fair": 1185.81,
+     "lo": 1125.34,
+     "hi": 1249.52,
+     "gap": -59.8,
+     "z": -1.626,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-06",
+     "spot": 1132.09,
+     "fair": 1170.07,
+     "lo": 1110.4,
+     "hi": 1232.93,
+     "gap": -37.98,
+     "z": -1.037,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-07",
+     "spot": 1134.01,
+     "fair": 1173.61,
+     "lo": 1113.77,
+     "hi": 1236.67,
+     "gap": -39.6,
+     "z": -1.079,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-08",
+     "spot": 1131.54,
+     "fair": 1149.38,
+     "lo": 1090.77,
+     "hi": 1211.13,
+     "gap": -17.84,
+     "z": -0.492,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-09",
+     "spot": 1132.17,
+     "fair": 1141.13,
+     "lo": 1082.94,
+     "hi": 1202.45,
+     "gap": -8.96,
+     "z": -0.248,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-10",
+     "spot": 1132.2,
+     "fair": 1161.34,
+     "lo": 1102.13,
+     "hi": 1223.74,
+     "gap": -29.15,
+     "z": -0.799,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-11",
+     "spot": 1100.85,
+     "fair": 1161.98,
+     "lo": 1102.73,
+     "hi": 1224.41,
+     "gap": -61.13,
+     "z": -1.698,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-12",
+     "spot": 1084.33,
+     "fair": 1154.77,
+     "lo": 1095.89,
+     "hi": 1216.82,
+     "gap": -70.44,
+     "z": -1.978,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-01",
+     "spot": 1066.38,
+     "fair": 1119.44,
+     "lo": 1062.36,
+     "hi": 1179.59,
+     "gap": -53.06,
+     "z": -1.526,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-02",
+     "spot": 1078.33,
+     "fair": 1084.59,
+     "lo": 1029.28,
+     "hi": 1142.86,
+     "gap": -6.26,
+     "z": -0.182,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-03",
+     "spot": 1071.65,
+     "fair": 1072.08,
+     "lo": 1017.42,
+     "hi": 1129.69,
+     "gap": -0.43,
+     "z": -0.013,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-04",
+     "spot": 1069.51,
+     "fair": 1073.78,
+     "lo": 1019.03,
+     "hi": 1131.47,
+     "gap": -4.27,
+     "z": -0.125,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-05",
+     "spot": 1077.19,
+     "fair": 1092.98,
+     "lo": 1037.25,
+     "hi": 1151.71,
+     "gap": -15.79,
+     "z": -0.457,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-06",
+     "spot": 1094.39,
+     "fair": 1105.66,
+     "lo": 1049.28,
+     "hi": 1165.07,
+     "gap": -11.27,
+     "z": -0.322,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-07",
+     "spot": 1123.63,
+     "fair": 1144.09,
+     "lo": 1085.75,
+     "hi": 1205.56,
+     "gap": -20.46,
+     "z": -0.567,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-08",
+     "spot": 1121.71,
+     "fair": 1155.64,
+     "lo": 1096.71,
+     "hi": 1217.73,
+     "gap": -33.93,
+     "z": -0.937,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-09",
+     "spot": 1120.09,
+     "fair": 1151.99,
+     "lo": 1093.24,
+     "hi": 1213.88,
+     "gap": -31.9,
+     "z": -0.883,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-10",
+     "spot": 1132.13,
+     "fair": 1160.64,
+     "lo": 1101.46,
+     "hi": 1223.01,
+     "gap": -28.51,
+     "z": -0.782,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-11",
+     "spot": 1126.88,
+     "fair": 1164.21,
+     "lo": 1104.85,
+     "hi": 1226.76,
+     "gap": -37.33,
+     "z": -1.024,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-12",
+     "spot": 1122.73,
+     "fair": 1155.12,
+     "lo": 1096.22,
+     "hi": 1217.19,
+     "gap": -32.39,
+     "z": -0.894,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-01",
+     "spot": 1122.49,
+     "fair": 1126.03,
+     "lo": 1068.61,
+     "hi": 1186.53,
+     "gap": -3.54,
+     "z": -0.099,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-02",
+     "spot": 1122.65,
+     "fair": 1127.99,
+     "lo": 1070.48,
+     "hi": 1188.6,
+     "gap": -5.35,
+     "z": -0.149,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-03",
+     "spot": 1132.21,
+     "fair": 1131.09,
+     "lo": 1073.41,
+     "hi": 1191.86,
+     "gap": 1.13,
+     "z": 0.031,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-04",
+     "spot": 1142.93,
+     "fair": 1131.89,
+     "lo": 1074.17,
+     "hi": 1192.71,
+     "gap": 11.05,
+     "z": 0.305,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-05",
+     "spot": 1184.86,
+     "fair": 1142.87,
+     "lo": 1084.6,
+     "hi": 1204.28,
+     "gap": 41.98,
+     "z": 1.134,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-06",
+     "spot": 1173.55,
+     "fair": 1142.42,
+     "lo": 1084.17,
+     "hi": 1203.81,
+     "gap": 31.13,
+     "z": 0.845,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-07",
+     "spot": 1176.93,
+     "fair": 1135.95,
+     "lo": 1078.03,
+     "hi": 1196.99,
+     "gap": 40.98,
+     "z": 1.114,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-08",
+     "spot": 1210.72,
+     "fair": 1154,
+     "lo": 1095.15,
+     "hi": 1216,
+     "gap": 56.73,
+     "z": 1.508,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-09",
+     "spot": 1195.07,
+     "fair": 1170.5,
+     "lo": 1110.82,
+     "hi": 1233.39,
+     "gap": 24.56,
+     "z": 0.653,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-10",
+     "spot": 1184.1,
+     "fair": 1178.06,
+     "lo": 1117.99,
+     "hi": 1241.36,
+     "gap": 6.04,
+     "z": 0.161,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-11",
+     "spot": 1168.42,
+     "fair": 1174.15,
+     "lo": 1114.28,
+     "hi": 1237.23,
+     "gap": -5.73,
+     "z": -0.154,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-12",
+     "spot": 1175.36,
+     "fair": 1168.94,
+     "lo": 1109.33,
+     "hi": 1231.75,
+     "gap": 6.43,
+     "z": 0.172,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-01",
+     "spot": 1167.67,
+     "fair": 1162.32,
+     "lo": 1103.05,
+     "hi": 1224.77,
+     "gap": 5.35,
+     "z": 0.144,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-02",
+     "spot": 1195.43,
+     "fair": 1182.82,
+     "lo": 1122.51,
+     "hi": 1246.38,
+     "gap": 12.61,
+     "z": 0.333,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-03",
+     "spot": 1218.8,
+     "fair": 1197.9,
+     "lo": 1136.82,
+     "hi": 1262.26,
+     "gap": 20.9,
+     "z": 0.544,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-04",
+     "spot": 1223.46,
+     "fair": 1220.43,
+     "lo": 1158.2,
+     "hi": 1286.01,
+     "gap": 3.02,
+     "z": 0.078,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-05",
+     "spot": 1229.53,
+     "fair": 1210.85,
+     "lo": 1149.11,
+     "hi": 1275.91,
+     "gap": 18.68,
+     "z": 0.481,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-06",
+     "spot": 1207.32,
+     "fair": 1205.6,
+     "lo": 1144.12,
+     "hi": 1270.38,
+     "gap": 1.72,
+     "z": 0.045,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-07",
+     "spot": 1198.76,
+     "fair": 1192.84,
+     "lo": 1132.02,
+     "hi": 1256.94,
+     "gap": 5.92,
+     "z": 0.156,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-08",
+     "spot": 1186.54,
+     "fair": 1177.88,
+     "lo": 1117.82,
+     "hi": 1241.17,
+     "gap": 8.66,
+     "z": 0.23,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-09",
+     "spot": 1177.57,
+     "fair": 1164.19,
+     "lo": 1104.83,
+     "hi": 1226.75,
+     "gap": 13.38,
+     "z": 0.359,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-10",
+     "spot": 1143.97,
+     "fair": 1147.35,
+     "lo": 1088.85,
+     "hi": 1209,
+     "gap": -3.38,
+     "z": -0.093,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-11",
+     "spot": 1114.82,
+     "fair": 1126.22,
+     "lo": 1068.79,
+     "hi": 1186.73,
+     "gap": -11.4,
+     "z": -0.32,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-12",
+     "spot": 1094.97,
+     "fair": 1113.79,
+     "lo": 1056.99,
+     "hi": 1173.63,
+     "gap": -18.82,
+     "z": -0.536,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-01",
+     "spot": 1099.91,
+     "fair": 1100.63,
+     "lo": 1044.51,
+     "hi": 1159.77,
+     "gap": -0.72,
+     "z": -0.02,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-02",
+     "spot": 1111.83,
+     "fair": 1104.96,
+     "lo": 1048.61,
+     "hi": 1164.33,
+     "gap": 6.87,
+     "z": 0.195,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-03",
+     "spot": 1130.85,
+     "fair": 1125.2,
+     "lo": 1067.83,
+     "hi": 1185.66,
+     "gap": 5.65,
+     "z": 0.157,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-04",
+     "spot": 1116.95,
+     "fair": 1126.88,
+     "lo": 1069.42,
+     "hi": 1187.43,
+     "gap": -9.93,
+     "z": -0.278,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-05",
+     "spot": 1123.41,
+     "fair": 1120.35,
+     "lo": 1063.22,
+     "hi": 1180.55,
+     "gap": 3.06,
+     "z": 0.086,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-06",
+     "spot": 1122.74,
+     "fair": 1126.56,
+     "lo": 1069.11,
+     "hi": 1187.09,
+     "gap": -3.82,
+     "z": -0.107,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-07",
+     "spot": 1145.75,
+     "fair": 1135.61,
+     "lo": 1077.7,
+     "hi": 1196.63,
+     "gap": 10.13,
+     "z": 0.279,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-08",
+     "spot": 1161.07,
+     "fair": 1132.46,
+     "lo": 1074.71,
+     "hi": 1193.3,
+     "gap": 28.61,
+     "z": 0.784,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-09",
+     "spot": 1172.93,
+     "fair": 1132.84,
+     "lo": 1075.07,
+     "hi": 1193.71,
+     "gap": 40.09,
+     "z": 1.093,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-10",
+     "spot": 1181.96,
+     "fair": 1147.11,
+     "lo": 1088.62,
+     "hi": 1208.74,
+     "gap": 34.86,
+     "z": 0.941,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-11",
+     "spot": 1184.33,
+     "fair": 1146.39,
+     "lo": 1087.93,
+     "hi": 1207.99,
+     "gap": 37.94,
+     "z": 1.023,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-12",
+     "spot": 1184.1,
+     "fair": 1140.35,
+     "lo": 1082.21,
+     "hi": 1201.63,
+     "gap": 43.75,
+     "z": 1.183,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-01",
+     "spot": 1196.4,
+     "fair": 1141.48,
+     "lo": 1083.27,
+     "hi": 1202.81,
+     "gap": 54.92,
+     "z": 1.477,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-02",
+     "spot": 1197.82,
+     "fair": 1140.73,
+     "lo": 1082.57,
+     "hi": 1202.03,
+     "gap": 57.08,
+     "z": 1.535,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-03",
+     "spot": 1221.27,
+     "fair": 1152.69,
+     "lo": 1093.92,
+     "hi": 1214.63,
+     "gap": 68.58,
+     "z": 1.816,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-04",
+     "spot": 1236.58,
+     "fair": 1201.11,
+     "lo": 1139.86,
+     "hi": 1265.65,
+     "gap": 35.47,
+     "z": 0.915,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-05",
+     "spot": 1266.91,
+     "fair": 1247.53,
+     "lo": 1183.92,
+     "hi": 1314.56,
+     "gap": 19.38,
+     "z": 0.485,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-06",
+     "spot": 1279.29,
+     "fair": 1277.28,
+     "lo": 1212.15,
+     "hi": 1345.91,
+     "gap": 2.01,
+     "z": 0.049,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-07",
+     "spot": 1308.64,
+     "fair": 1293.04,
+     "lo": 1227.11,
+     "hi": 1362.52,
+     "gap": 15.6,
+     "z": 0.377,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-08",
+     "spot": 1321.13,
+     "fair": 1295.26,
+     "lo": 1229.22,
+     "hi": 1364.86,
+     "gap": 25.86,
+     "z": 0.621,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-09",
+     "spot": 1395.46,
+     "fair": 1367.66,
+     "lo": 1297.92,
+     "hi": 1441.15,
+     "gap": 27.8,
+     "z": 0.632,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-10",
+     "spot": 1428.45,
+     "fair": 1411.52,
+     "lo": 1339.55,
+     "hi": 1487.37,
+     "gap": 16.93,
+     "z": 0.375,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-11",
+     "spot": 1357.58,
+     "fair": 1370.94,
+     "lo": 1301.04,
+     "hi": 1444.6,
+     "gap": -13.36,
+     "z": -0.308,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-12",
+     "spot": 1294.44,
+     "fair": 1299.38,
+     "lo": 1233.13,
+     "hi": 1369.2,
+     "gap": -4.94,
+     "z": -0.12,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-01",
+     "spot": 1245.75,
+     "fair": 1247.03,
+     "lo": 1183.44,
+     "hi": 1314.03,
+     "gap": -1.27,
+     "z": -0.032,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-02",
+     "spot": 1277.71,
+     "fair": 1257.94,
+     "lo": 1193.79,
+     "hi": 1325.53,
+     "gap": 19.77,
+     "z": 0.49,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-03",
+     "spot": 1306.13,
+     "fair": 1273.13,
+     "lo": 1208.21,
+     "hi": 1341.54,
+     "gap": 33,
+     "z": 0.804,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-04",
+     "spot": 1323.94,
+     "fair": 1275.13,
+     "lo": 1210.11,
+     "hi": 1343.64,
+     "gap": 48.81,
+     "z": 1.181,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-05",
+     "spot": 1327.17,
+     "fair": 1308.39,
+     "lo": 1241.67,
+     "hi": 1378.69,
+     "gap": 18.78,
+     "z": 0.448,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-06",
+     "spot": 1297.47,
+     "fair": 1359.02,
+     "lo": 1289.72,
+     "hi": 1432.04,
+     "gap": -61.54,
+     "z": -1.456,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-07",
+     "spot": 1283.51,
+     "fair": 1358.97,
+     "lo": 1289.67,
+     "hi": 1431.99,
+     "gap": -75.45,
+     "z": -1.795,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-08",
+     "spot": 1323.04,
+     "fair": 1385,
+     "lo": 1314.38,
+     "hi": 1459.42,
+     "gap": -61.96,
+     "z": -1.439,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-09",
+     "spot": 1333.42,
+     "fair": 1401.53,
+     "lo": 1330.07,
+     "hi": 1476.84,
+     "gap": -68.11,
+     "z": -1.566,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-10",
+     "spot": 1351.33,
+     "fair": 1410.63,
+     "lo": 1338.7,
+     "hi": 1486.43,
+     "gap": -59.31,
+     "z": -1.35,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-11",
+     "spot": 1307.1,
+     "fair": 1398.83,
+     "lo": 1327.51,
+     "hi": 1474,
+     "gap": -91.73,
+     "z": -2.132,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-12",
+     "spot": 1305.34,
+     "fair": 1360.19,
+     "lo": 1290.83,
+     "hi": 1433.27,
+     "gap": -54.85,
+     "z": -1.294,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-01",
+     "spot": 1327.1,
+     "fair": 1372.72,
+     "lo": 1302.73,
+     "hi": 1446.48,
+     "gap": -45.62,
+     "z": -1.062,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-02",
+     "spot": 1331.56,
+     "fair": 1390.67,
+     "lo": 1319.76,
+     "hi": 1465.39,
+     "gap": -59.11,
+     "z": -1.365,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-03",
+     "spot": 1331.98,
+     "fair": 1392.73,
+     "lo": 1321.71,
+     "hi": 1467.56,
+     "gap": -60.75,
+     "z": -1.402,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-04",
+     "spot": 1369.83,
+     "fair": 1412.57,
+     "lo": 1340.54,
+     "hi": 1488.47,
+     "gap": -42.74,
+     "z": -0.966,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-05",
+     "spot": 1364.17,
+     "fair": 1425.7,
+     "lo": 1353.01,
+     "hi": 1502.31,
+     "gap": -61.54,
+     "z": -1.387,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-06",
+     "spot": 1380.63,
+     "fair": 1439.61,
+     "lo": 1366.2,
+     "hi": 1516.96,
+     "gap": -58.98,
+     "z": -1.315,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-07",
+     "spot": 1382.89,
+     "fair": 1436.14,
+     "lo": 1362.91,
+     "hi": 1513.3,
+     "gap": -53.25,
+     "z": -1.187,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-08",
+     "spot": 1351.94,
+     "fair": 1369.39,
+     "lo": 1299.56,
+     "hi": 1442.97,
+     "gap": -17.45,
+     "z": -0.403,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-09",
+     "spot": 1331.5,
+     "fair": 1351.24,
+     "lo": 1282.34,
+     "hi": 1423.84,
+     "gap": -19.74,
+     "z": -0.462,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-10",
+     "spot": 1361.64,
+     "fair": 1372.56,
+     "lo": 1302.57,
+     "hi": 1446.31,
+     "gap": -10.92,
+     "z": -0.251,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-11",
+     "spot": 1394.47,
+     "fair": 1396.8,
+     "lo": 1325.58,
+     "hi": 1471.86,
+     "gap": -2.33,
+     "z": -0.052,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-12",
+     "spot": 1438.09,
+     "fair": 1397.16,
+     "lo": 1325.92,
+     "hi": 1472.23,
+     "gap": 40.93,
+     "z": 0.907,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-01",
+     "spot": 1452.3,
+     "fair": 1403.2,
+     "lo": 1331.65,
+     "hi": 1478.6,
+     "gap": 49.1,
+     "z": 1.081,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-02",
+     "spot": 1445.44,
+     "fair": 1385.46,
+     "lo": 1314.81,
+     "hi": 1459.9,
+     "gap": 59.99,
+     "z": 1.332,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-03",
+     "spot": 1458.76,
+     "fair": 1375.56,
+     "lo": 1305.42,
+     "hi": 1449.47,
+     "gap": 83.2,
+     "z": 1.846,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-04",
+     "spot": 1442.65,
+     "fair": 1354.19,
+     "lo": 1285.13,
+     "hi": 1426.95,
+     "gap": 88.46,
+     "z": 1.989,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-05",
+     "spot": 1388.74,
+     "fair": 1341.65,
+     "lo": 1273.24,
+     "hi": 1413.74,
+     "gap": 47.09,
+     "z": 1.084,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-06",
+     "spot": 1366.26,
+     "fair": 1343.15,
+     "lo": 1274.66,
+     "hi": 1415.32,
+     "gap": 23.11,
+     "z": 0.536,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-07",
+     "spot": 1377.96,
+     "fair": 1354.44,
+     "lo": 1285.37,
+     "hi": 1427.21,
+     "gap": 23.53,
+     "z": 0.541,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-08",
+     "spot": 1390.35,
+     "fair": 1363.8,
+     "lo": 1294.25,
+     "hi": 1437.07,
+     "gap": 26.55,
+     "z": 0.606,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-09",
+     "spot": 1393.09,
+     "fair": 1365.75,
+     "lo": 1296.11,
+     "hi": 1439.14,
+     "gap": 27.34,
+     "z": 0.623,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-10",
+     "spot": 1423.82,
+     "fair": 1390.2,
+     "lo": 1319.31,
+     "hi": 1464.89,
+     "gap": 33.63,
+     "z": 0.751,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-11",
+     "spot": 1459.86,
+     "fair": 1419.4,
+     "lo": 1347.02,
+     "hi": 1495.66,
+     "gap": 40.46,
+     "z": 0.883,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-12",
+     "spot": 1466.82,
+     "fair": 1418.44,
+     "lo": 1346.11,
+     "hi": 1494.66,
+     "gap": 48.37,
+     "z": 1.054,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-01",
+     "spot": 1457.21,
+     "fair": 1413.81,
+     "lo": 1341.72,
+     "hi": 1489.77,
+     "gap": 43.4,
+     "z": 0.95,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-02",
+     "spot": 1448.23,
+     "fair": 1406.55,
+     "lo": 1334.83,
+     "hi": 1482.13,
+     "gap": 41.68,
+     "z": 0.918,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-03",
+     "spot": 1490.88,
+     "fair": 1419.34,
+     "lo": 1346.96,
+     "hi": 1495.6,
+     "gap": 71.55,
+     "z": 1.546,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-04",
+     "spot": 1481.35,
+     "fair": 1410.16,
+     "lo": 1338.25,
+     "hi": 1485.93,
+     "gap": 71.19,
+     "z": 1.548,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-05",
+     "spot": 1490.92,
+     "fair": 1411.89,
+     "lo": 1339.9,
+     "hi": 1487.75,
+     "gap": 79.02,
+     "z": 1.712,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-06",
+     "spot": 1530.14,
+     "fair": 1432.93,
+     "lo": 1359.87,
+     "hi": 1509.93,
+     "gap": 97.2,
+     "z": 2.063,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-07",
+     "spot": 1490.85,
+     "fair": 1444.78,
+     "lo": 1371.11,
+     "hi": 1522.41,
+     "gap": 46.07,
+     "z": 0.987,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-08",
+     "spot": 1402.99,
+     "fair": 1419.75,
+     "lo": 1347.36,
+     "hi": 1496.04,
+     "gap": -16.76,
+     "z": -0.373,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-09",
+     "spot": 1358.41,
+     "fair": 1400.11,
+     "lo": 1328.72,
+     "hi": 1475.34,
+     "gap": -41.7,
+     "z": -0.95,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-10",
+     "spot": 1336.51,
+     "fair": 1391.18,
+     "lo": 1320.24,
+     "hi": 1465.93,
+     "gap": -54.66,
+     "z": -1.26,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-11",
+     "spot": 1340.19,
+     "fair": 1396.87,
+     "lo": 1325.65,
+     "hi": 1471.93,
+     "gap": -56.69,
+     "z": -1.302,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-12",
+     "spot": 1329.06,
+     "fair": 1409.36,
+     "lo": 1337.5,
+     "hi": 1485.09,
+     "gap": -80.3,
+     "z": -1.844,
+     "nowcast": true,
+     "inSample": false
     }
    ]
   },
   "ensemble": {
    "id": "ensemble",
    "name": "통합 (BEER × 시장 가중결합)",
-   "ok": false,
-   "reason": "need >=2 fitted members (have 1)",
-   "dropped": []
+   "description": "펀더멘털 BEER 와 시장 프록시의 적정환율을 표본외 예측오차 역분산 가중으로 결합. 계수 혼합형이라 시나리오·감응도 동일 적용",
+   "ok": true,
+   "type": "ensemble",
+   "ensemble": {
+    "weighting": "inverse out-of-sample variance",
+    "members": [
+     {
+      "id": "beer",
+      "name": "BEER (펀더멘털)",
+      "weight": 0.173,
+      "oosSigmaPct": 10.58
+     },
+     {
+      "id": "market",
+      "name": "시장 프록시 (환율만 사용)",
+      "weight": 0.827,
+      "oosSigmaPct": 4.84
+     }
+    ]
+   },
+   "sample": {
+    "start": "2014-12",
+    "end": "2026-11",
+    "n": 144
+   },
+   "ci": {
+    "level": 0.9,
+    "z": 1.6449
+   },
+   "stats": {
+    "r2": 0.8647,
+    "sigma": 0.03571,
+    "sigmaPct": 3.57,
+    "bandHalfWidthPct": 5.87,
+    "meanResid": 0.00074
+   },
+   "oos": {
+    "minTrainMonths": 60,
+    "blockMonths": 12,
+    "longRun": {
+     "n": 95,
+     "sigmaPct": 5.47
+    },
+    "ecm": {
+     "n": 58,
+     "rmseKrw": 26.6,
+     "naiveRmseKrw": 31.5,
+     "skill": 0.155,
+     "hitRate": 0.69
+    }
+   },
+   "intercept": {
+    "coef": 3.0425723089826473,
+    "se": null,
+    "tstat": null
+   },
+   "drivers": [
+    {
+     "id": "spread10y",
+     "name": "한미 10년물 금리차 (US−KR)",
+     "unit": "%p",
+     "transform": "level",
+     "tier": "fundamental",
+     "coef": 0.00573940736143562,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-11-01",
+     "coverage": 1,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10bp",
+      "krw": 0.8059981537484865
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": true
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": false
+      }
+     ]
+    },
+    {
+     "id": "dxy",
+     "name": "달러인덱스 (DXY, ECB 환율로 산출)",
+     "unit": "pt",
+     "transform": "log",
+     "tier": "market",
+     "coef": 0.25641772198206886,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 3.586592832484844
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": true
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": true
+      }
+     ]
+    },
+    {
+     "id": "brent",
+     "name": "브렌트유",
+     "unit": "USD/bbl",
+     "transform": "log",
+     "tier": "fundamental",
+     "coef": 0.00961097442741117,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-12-15",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 0.13426662445087334
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": true
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": false
+      }
+     ]
+    },
+    {
+     "id": "kr_trade",
+     "name": "한국 무역수지 12개월 누적 (OECD IMTS, 십억달러)",
+     "unit": "십억달러",
+     "transform": "roll12",
+     "tier": "fundamental",
+     "coef": 0.000028851890000043094,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-11-01",
+     "coverage": 0.929,
+     "nowcastMonths": [
+      "2026-12"
+     ],
+     "sensitivity": {
+      "per": "+10 십억달러",
+      "krw": 0.4051158930741682
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": true
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": false
+      }
+     ]
+    },
+    {
+     "id": "usdjpy",
+     "name": "달러/엔",
+     "unit": "JPY",
+     "transform": "log",
+     "tier": "market",
+     "coef": 0.40831782712684855,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 5.715586078307314
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": false
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": true
+      }
+     ]
+    },
+    {
+     "id": "usdcny",
+     "name": "달러/위안",
+     "unit": "CNY",
+     "transform": "log",
+     "tier": "market",
+     "coef": 0.4606500057542109,
+     "se": null,
+     "tstat": null,
+     "lastDate": "2026-12-21",
+     "coverage": 1,
+     "nowcastMonths": [],
+     "sensitivity": {
+      "per": "+1%",
+      "krw": 6.4498061788209045
+     },
+     "memberWeights": [
+      {
+       "id": "beer",
+       "weight": 0.173,
+       "inMember": false
+      },
+      {
+       "id": "market",
+       "weight": 0.827,
+       "inMember": true
+      }
+     ]
+    }
+   ],
+   "dropped": [],
+   "ecm": {
+    "alpha": 0.0003022083233501919,
+    "gamma": -0.09261986081633312,
+    "gammaT": -2.6009811312173547,
+    "betas": [
+     {
+      "id": "fair_ens",
+      "coef": 0.7805166926472913,
+      "tstat": 9.11307768702498
+     }
+    ],
+    "sigma": 0.015146545554895864,
+    "r2": 0.38774040113210495,
+    "n": 143,
+    "halfLifeMonths": 7.131598758432951,
+    "latest": {
+     "month": "2026-12",
+     "prevMonth": "2026-11",
+     "predictedChangeKrw": 17.5,
+     "actualChangeKrw": -11.1,
+     "remainingKrw": 28.6
+    }
+   },
+   "latest": {
+    "month": "2026-12",
+    "spot": 1329.06,
+    "fair": 1403.92,
+    "lo": 1323.83,
+    "hi": 1488.85,
+    "gap": -74.85,
+    "gapPct": -5.33,
+    "z": -1.534,
+    "nowcast": true,
+    "bandPosition": 0.032
+   },
+   "series": [
+    {
+     "date": "2014-01",
+     "spot": 1068.27,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-02",
+     "spot": 1070.8,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-03",
+     "spot": 1070.72,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-04",
+     "spot": 1043.48,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-05",
+     "spot": 1024.69,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-06",
+     "spot": 1019.28,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-07",
+     "spot": 1020.99,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-08",
+     "spot": 1024.42,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-09",
+     "spot": 1035.67,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-10",
+     "spot": 1061.55,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-11",
+     "spot": 1098.74,
+     "fair": null,
+     "lo": null,
+     "hi": null,
+     "gap": null,
+     "z": null,
+     "nowcast": false,
+     "inSample": false
+    },
+    {
+     "date": "2014-12",
+     "spot": 1102.86,
+     "fair": 1123.03,
+     "lo": 1058.96,
+     "hi": 1190.97,
+     "gap": -20.16,
+     "z": -0.507,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-01",
+     "spot": 1089.44,
+     "fair": 1130.95,
+     "lo": 1066.44,
+     "hi": 1199.38,
+     "gap": -41.51,
+     "z": -1.047,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-02",
+     "spot": 1101.81,
+     "fair": 1143.62,
+     "lo": 1078.38,
+     "hi": 1212.81,
+     "gap": -41.81,
+     "z": -1.043,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-03",
+     "spot": 1112.91,
+     "fair": 1159.98,
+     "lo": 1093.8,
+     "hi": 1230.15,
+     "gap": -47.06,
+     "z": -1.16,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-04",
+     "spot": 1085.81,
+     "fair": 1154.94,
+     "lo": 1089.05,
+     "hi": 1224.81,
+     "gap": -69.13,
+     "z": -1.728,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-05",
+     "spot": 1094.48,
+     "fair": 1152.71,
+     "lo": 1086.95,
+     "hi": 1222.45,
+     "gap": -58.23,
+     "z": -1.452,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-06",
+     "spot": 1113.7,
+     "fair": 1164.94,
+     "lo": 1098.48,
+     "hi": 1235.42,
+     "gap": -51.25,
+     "z": -1.26,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-07",
+     "spot": 1146.63,
+     "fair": 1167.96,
+     "lo": 1101.33,
+     "hi": 1238.62,
+     "gap": -21.33,
+     "z": -0.516,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-08",
+     "spot": 1179.04,
+     "fair": 1174.27,
+     "lo": 1107.28,
+     "hi": 1245.31,
+     "gap": 4.77,
+     "z": 0.114,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-09",
+     "spot": 1185.25,
+     "fair": 1164.61,
+     "lo": 1098.17,
+     "hi": 1235.07,
+     "gap": 20.64,
+     "z": 0.492,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-10",
+     "spot": 1144.71,
+     "fair": 1162.06,
+     "lo": 1095.77,
+     "hi": 1232.37,
+     "gap": -17.36,
+     "z": -0.421,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-11",
+     "spot": 1154.32,
+     "fair": 1183.72,
+     "lo": 1116.19,
+     "hi": 1255.34,
+     "gap": -29.4,
+     "z": -0.704,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2015-12",
+     "spot": 1174.49,
+     "fair": 1184.21,
+     "lo": 1116.65,
+     "hi": 1255.85,
+     "gap": -9.72,
+     "z": -0.231,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-01",
+     "spot": 1204.03,
+     "fair": 1179.42,
+     "lo": 1112.14,
+     "hi": 1250.77,
+     "gap": 24.61,
+     "z": 0.578,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-02",
+     "spot": 1216.89,
+     "fair": 1157.8,
+     "lo": 1091.75,
+     "hi": 1227.85,
+     "gap": 59.09,
+     "z": 1.394,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-03",
+     "spot": 1184.98,
+     "fair": 1147.27,
+     "lo": 1081.82,
+     "hi": 1216.67,
+     "gap": 37.72,
+     "z": 0.906,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-04",
+     "spot": 1146.98,
+     "fair": 1125.2,
+     "lo": 1061.01,
+     "hi": 1193.28,
+     "gap": 21.78,
+     "z": 0.537,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-05",
+     "spot": 1175.5,
+     "fair": 1128.13,
+     "lo": 1063.78,
+     "hi": 1196.39,
+     "gap": 47.36,
+     "z": 1.152,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-06",
+     "spot": 1167.23,
+     "fair": 1119.31,
+     "lo": 1055.46,
+     "hi": 1187.03,
+     "gap": 47.92,
+     "z": 1.174,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-07",
+     "spot": 1142.01,
+     "fair": 1125.04,
+     "lo": 1060.86,
+     "hi": 1193.1,
+     "gap": 16.97,
+     "z": 0.419,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-08",
+     "spot": 1110.92,
+     "fair": 1106.93,
+     "lo": 1043.78,
+     "hi": 1173.9,
+     "gap": 3.99,
+     "z": 0.101,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-09",
+     "spot": 1109.63,
+     "fair": 1112.14,
+     "lo": 1048.7,
+     "hi": 1179.43,
+     "gap": -2.51,
+     "z": -0.063,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-10",
+     "spot": 1127.46,
+     "fair": 1132.79,
+     "lo": 1068.16,
+     "hi": 1201.32,
+     "gap": -5.33,
+     "z": -0.132,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-11",
+     "spot": 1163.99,
+     "fair": 1166.42,
+     "lo": 1099.88,
+     "hi": 1236.99,
+     "gap": -2.43,
+     "z": -0.058,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2016-12",
+     "spot": 1184.35,
+     "fair": 1216.57,
+     "lo": 1147.17,
+     "hi": 1290.17,
+     "gap": -32.22,
+     "z": -0.752,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-01",
+     "spot": 1181.94,
+     "fair": 1208.25,
+     "lo": 1139.32,
+     "hi": 1281.34,
+     "gap": -26.3,
+     "z": -0.616,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-02",
+     "spot": 1142.48,
+     "fair": 1194.55,
+     "lo": 1126.4,
+     "hi": 1266.82,
+     "gap": -52.07,
+     "z": -1.248,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-03",
+     "spot": 1133.77,
+     "fair": 1196.25,
+     "lo": 1128.01,
+     "hi": 1268.63,
+     "gap": -62.48,
+     "z": -1.502,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-04",
+     "spot": 1133.72,
+     "fair": 1181.29,
+     "lo": 1113.9,
+     "hi": 1252.75,
+     "gap": -47.57,
+     "z": -1.151,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-05",
+     "spot": 1126.01,
+     "fair": 1182.68,
+     "lo": 1115.21,
+     "hi": 1254.23,
+     "gap": -56.67,
+     "z": -1.375,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-06",
+     "spot": 1132.09,
+     "fair": 1166.2,
+     "lo": 1099.67,
+     "hi": 1236.76,
+     "gap": -34.12,
+     "z": -0.831,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-07",
+     "spot": 1134.01,
+     "fair": 1164.86,
+     "lo": 1098.41,
+     "hi": 1235.33,
+     "gap": -30.85,
+     "z": -0.752,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-08",
+     "spot": 1131.54,
+     "fair": 1139.67,
+     "lo": 1074.65,
+     "hi": 1208.62,
+     "gap": -8.13,
+     "z": -0.201,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-09",
+     "spot": 1132.17,
+     "fair": 1133.32,
+     "lo": 1068.66,
+     "hi": 1201.88,
+     "gap": -1.15,
+     "z": -0.028,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-10",
+     "spot": 1132.2,
+     "fair": 1151.77,
+     "lo": 1086.06,
+     "hi": 1221.45,
+     "gap": -19.57,
+     "z": -0.48,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-11",
+     "spot": 1100.85,
+     "fair": 1152.14,
+     "lo": 1086.41,
+     "hi": 1221.85,
+     "gap": -51.29,
+     "z": -1.275,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2017-12",
+     "spot": 1084.33,
+     "fair": 1149.86,
+     "lo": 1084.26,
+     "hi": 1219.43,
+     "gap": -65.53,
+     "z": -1.643,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-01",
+     "spot": 1066.38,
+     "fair": 1120.43,
+     "lo": 1056.51,
+     "hi": 1188.22,
+     "gap": -54.05,
+     "z": -1.385,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-02",
+     "spot": 1078.33,
+     "fair": 1096.56,
+     "lo": 1034.01,
+     "hi": 1162.9,
+     "gap": -18.23,
+     "z": -0.47,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-03",
+     "spot": 1071.65,
+     "fair": 1089.66,
+     "lo": 1027.5,
+     "hi": 1155.58,
+     "gap": -18.01,
+     "z": -0.467,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-04",
+     "spot": 1069.51,
+     "fair": 1097.07,
+     "lo": 1034.49,
+     "hi": 1163.44,
+     "gap": -27.57,
+     "z": -0.713,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-05",
+     "spot": 1077.19,
+     "fair": 1121.8,
+     "lo": 1057.81,
+     "hi": 1189.67,
+     "gap": -44.61,
+     "z": -1.136,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-06",
+     "spot": 1094.39,
+     "fair": 1133.48,
+     "lo": 1068.82,
+     "hi": 1202.06,
+     "gap": -39.1,
+     "z": -0.983,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-07",
+     "spot": 1123.63,
+     "fair": 1160.76,
+     "lo": 1094.54,
+     "hi": 1230.98,
+     "gap": -37.13,
+     "z": -0.91,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-08",
+     "spot": 1121.71,
+     "fair": 1172.31,
+     "lo": 1105.43,
+     "hi": 1243.23,
+     "gap": -50.6,
+     "z": -1.236,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-09",
+     "spot": 1120.09,
+     "fair": 1177.39,
+     "lo": 1110.22,
+     "hi": 1248.62,
+     "gap": -57.3,
+     "z": -1.397,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-10",
+     "spot": 1132.13,
+     "fair": 1191.03,
+     "lo": 1123.08,
+     "hi": 1263.09,
+     "gap": -58.9,
+     "z": -1.42,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-11",
+     "spot": 1126.88,
+     "fair": 1195.1,
+     "lo": 1126.92,
+     "hi": 1267.4,
+     "gap": -68.22,
+     "z": -1.646,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2018-12",
+     "spot": 1122.73,
+     "fair": 1185.26,
+     "lo": 1117.64,
+     "hi": 1256.97,
+     "gap": -62.53,
+     "z": -1.518,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-01",
+     "spot": 1122.49,
+     "fair": 1159.56,
+     "lo": 1093.41,
+     "hi": 1229.71,
+     "gap": -37.07,
+     "z": -0.91,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-02",
+     "spot": 1122.65,
+     "fair": 1163.88,
+     "lo": 1097.48,
+     "hi": 1234.29,
+     "gap": -41.23,
+     "z": -1.01,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-03",
+     "spot": 1132.21,
+     "fair": 1166.18,
+     "lo": 1099.65,
+     "hi": 1236.74,
+     "gap": -33.97,
+     "z": -0.828,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-04",
+     "spot": 1142.93,
+     "fair": 1170.95,
+     "lo": 1104.15,
+     "hi": 1241.79,
+     "gap": -28.02,
+     "z": -0.678,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-05",
+     "spot": 1184.86,
+     "fair": 1175.8,
+     "lo": 1108.72,
+     "hi": 1246.93,
+     "gap": 9.06,
+     "z": 0.215,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-06",
+     "spot": 1173.55,
+     "fair": 1166.19,
+     "lo": 1099.66,
+     "hi": 1236.74,
+     "gap": 7.37,
+     "z": 0.176,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-07",
+     "spot": 1176.93,
+     "fair": 1166.64,
+     "lo": 1100.09,
+     "hi": 1237.22,
+     "gap": 10.28,
+     "z": 0.246,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-08",
+     "spot": 1210.72,
+     "fair": 1171.95,
+     "lo": 1105.1,
+     "hi": 1242.86,
+     "gap": 38.77,
+     "z": 0.911,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-09",
+     "spot": 1195.07,
+     "fair": 1183.67,
+     "lo": 1116.14,
+     "hi": 1255.28,
+     "gap": 11.4,
+     "z": 0.268,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-10",
+     "spot": 1184.1,
+     "fair": 1182.2,
+     "lo": 1114.76,
+     "hi": 1253.72,
+     "gap": 1.9,
+     "z": 0.045,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-11",
+     "spot": 1168.42,
+     "fair": 1179.21,
+     "lo": 1111.94,
+     "hi": 1250.56,
+     "gap": -10.8,
+     "z": -0.258,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2019-12",
+     "spot": 1175.36,
+     "fair": 1179.57,
+     "lo": 1112.28,
+     "hi": 1250.93,
+     "gap": -4.2,
+     "z": -0.1,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-01",
+     "spot": 1167.67,
+     "fair": 1171.91,
+     "lo": 1105.05,
+     "hi": 1242.81,
+     "gap": -4.24,
+     "z": -0.101,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-02",
+     "spot": 1195.43,
+     "fair": 1182.99,
+     "lo": 1115.5,
+     "hi": 1254.56,
+     "gap": 12.44,
+     "z": 0.293,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-03",
+     "spot": 1218.8,
+     "fair": 1163.08,
+     "lo": 1096.73,
+     "hi": 1233.44,
+     "gap": 55.72,
+     "z": 1.31,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-04",
+     "spot": 1223.46,
+     "fair": 1163.73,
+     "lo": 1097.35,
+     "hi": 1234.14,
+     "gap": 59.72,
+     "z": 1.401,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-05",
+     "spot": 1229.53,
+     "fair": 1168.86,
+     "lo": 1102.18,
+     "hi": 1239.57,
+     "gap": 60.67,
+     "z": 1.417,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-06",
+     "spot": 1207.32,
+     "fair": 1165.39,
+     "lo": 1098.91,
+     "hi": 1235.9,
+     "gap": 41.93,
+     "z": 0.99,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-07",
+     "spot": 1198.76,
+     "fair": 1151.82,
+     "lo": 1086.11,
+     "hi": 1221.5,
+     "gap": 46.94,
+     "z": 1.119,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-08",
+     "spot": 1186.54,
+     "fair": 1134.84,
+     "lo": 1070.1,
+     "hi": 1203.49,
+     "gap": 51.7,
+     "z": 1.248,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-09",
+     "spot": 1177.57,
+     "fair": 1123.52,
+     "lo": 1059.43,
+     "hi": 1191.49,
+     "gap": 54.05,
+     "z": 1.316,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-10",
+     "spot": 1143.97,
+     "fair": 1116.01,
+     "lo": 1052.34,
+     "hi": 1183.53,
+     "gap": 27.96,
+     "z": 0.693,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-11",
+     "spot": 1114.82,
+     "fair": 1101.23,
+     "lo": 1038.4,
+     "hi": 1167.85,
+     "gap": 13.59,
+     "z": 0.343,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2020-12",
+     "spot": 1094.97,
+     "fair": 1089.25,
+     "lo": 1027.11,
+     "hi": 1155.15,
+     "gap": 5.72,
+     "z": 0.147,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-01",
+     "spot": 1099.91,
+     "fair": 1084.45,
+     "lo": 1022.59,
+     "hi": 1150.06,
+     "gap": 15.46,
+     "z": 0.396,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-02",
+     "spot": 1111.83,
+     "fair": 1093.27,
+     "lo": 1030.9,
+     "hi": 1159.41,
+     "gap": 18.56,
+     "z": 0.471,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-03",
+     "spot": 1130.85,
+     "fair": 1117.34,
+     "lo": 1053.6,
+     "hi": 1184.94,
+     "gap": 13.51,
+     "z": 0.337,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-04",
+     "spot": 1116.95,
+     "fair": 1117.37,
+     "lo": 1053.62,
+     "hi": 1184.97,
+     "gap": -0.42,
+     "z": -0.01,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-05",
+     "spot": 1123.41,
+     "fair": 1107.6,
+     "lo": 1044.41,
+     "hi": 1174.61,
+     "gap": 15.81,
+     "z": 0.397,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-06",
+     "spot": 1122.74,
+     "fair": 1113.38,
+     "lo": 1049.86,
+     "hi": 1180.74,
+     "gap": 9.36,
+     "z": 0.234,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-07",
+     "spot": 1145.75,
+     "fair": 1122.56,
+     "lo": 1058.52,
+     "hi": 1190.48,
+     "gap": 23.18,
+     "z": 0.572,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-08",
+     "spot": 1161.07,
+     "fair": 1121.17,
+     "lo": 1057.21,
+     "hi": 1189,
+     "gap": 39.9,
+     "z": 0.979,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-09",
+     "spot": 1172.93,
+     "fair": 1121.56,
+     "lo": 1057.58,
+     "hi": 1189.41,
+     "gap": 51.37,
+     "z": 1.254,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-10",
+     "spot": 1181.96,
+     "fair": 1134.16,
+     "lo": 1069.46,
+     "hi": 1202.78,
+     "gap": 47.8,
+     "z": 1.156,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-11",
+     "spot": 1184.33,
+     "fair": 1139.03,
+     "lo": 1074.05,
+     "hi": 1207.94,
+     "gap": 45.3,
+     "z": 1.092,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2021-12",
+     "spot": 1184.1,
+     "fair": 1139.25,
+     "lo": 1074.26,
+     "hi": 1208.17,
+     "gap": 44.85,
+     "z": 1.081,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-01",
+     "spot": 1196.4,
+     "fair": 1142.8,
+     "lo": 1077.6,
+     "hi": 1211.93,
+     "gap": 53.6,
+     "z": 1.284,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-02",
+     "spot": 1197.82,
+     "fair": 1144.12,
+     "lo": 1078.85,
+     "hi": 1213.33,
+     "gap": 53.7,
+     "z": 1.285,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-03",
+     "spot": 1221.27,
+     "fair": 1168.03,
+     "lo": 1101.4,
+     "hi": 1238.69,
+     "gap": 53.24,
+     "z": 1.248,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-04",
+     "spot": 1236.58,
+     "fair": 1212.64,
+     "lo": 1143.46,
+     "hi": 1286,
+     "gap": 23.95,
+     "z": 0.548,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-05",
+     "spot": 1266.91,
+     "fair": 1254.21,
+     "lo": 1182.66,
+     "hi": 1330.09,
+     "gap": 12.7,
+     "z": 0.282,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-06",
+     "spot": 1279.29,
+     "fair": 1276.93,
+     "lo": 1204.09,
+     "hi": 1354.19,
+     "gap": 2.36,
+     "z": 0.052,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-07",
+     "spot": 1308.64,
+     "fair": 1300.17,
+     "lo": 1226,
+     "hi": 1378.83,
+     "gap": 8.46,
+     "z": 0.182,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-08",
+     "spot": 1321.13,
+     "fair": 1298.21,
+     "lo": 1224.15,
+     "hi": 1376.75,
+     "gap": 22.92,
+     "z": 0.49,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-09",
+     "spot": 1395.46,
+     "fair": 1357.79,
+     "lo": 1280.33,
+     "hi": 1439.94,
+     "gap": 37.67,
+     "z": 0.766,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-10",
+     "spot": 1428.45,
+     "fair": 1395.81,
+     "lo": 1316.18,
+     "hi": 1480.26,
+     "gap": 32.64,
+     "z": 0.647,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-11",
+     "spot": 1357.58,
+     "fair": 1363.54,
+     "lo": 1285.75,
+     "hi": 1446.03,
+     "gap": -5.96,
+     "z": -0.123,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2022-12",
+     "spot": 1294.44,
+     "fair": 1304.2,
+     "lo": 1229.8,
+     "hi": 1383.1,
+     "gap": -9.76,
+     "z": -0.21,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-01",
+     "spot": 1245.75,
+     "fair": 1266.54,
+     "lo": 1194.28,
+     "hi": 1343.16,
+     "gap": -20.78,
+     "z": -0.463,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-02",
+     "spot": 1277.71,
+     "fair": 1282.65,
+     "lo": 1209.48,
+     "hi": 1360.25,
+     "gap": -4.94,
+     "z": -0.108,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-03",
+     "spot": 1306.13,
+     "fair": 1289.91,
+     "lo": 1216.32,
+     "hi": 1367.95,
+     "gap": 16.22,
+     "z": 0.35,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-04",
+     "spot": 1323.94,
+     "fair": 1283.23,
+     "lo": 1210.02,
+     "hi": 1360.86,
+     "gap": 40.71,
+     "z": 0.875,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-05",
+     "spot": 1327.17,
+     "fair": 1307.21,
+     "lo": 1232.63,
+     "hi": 1386.29,
+     "gap": 19.96,
+     "z": 0.424,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-06",
+     "spot": 1297.47,
+     "fair": 1339.73,
+     "lo": 1263.31,
+     "hi": 1420.79,
+     "gap": -42.26,
+     "z": -0.898,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-07",
+     "spot": 1283.51,
+     "fair": 1336.99,
+     "lo": 1260.72,
+     "hi": 1417.88,
+     "gap": -53.48,
+     "z": -1.143,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-08",
+     "spot": 1323.04,
+     "fair": 1364.62,
+     "lo": 1286.77,
+     "hi": 1447.18,
+     "gap": -41.59,
+     "z": -0.867,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-09",
+     "spot": 1333.42,
+     "fair": 1389.17,
+     "lo": 1309.92,
+     "hi": 1473.21,
+     "gap": -55.75,
+     "z": -1.147,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-10",
+     "spot": 1351.33,
+     "fair": 1402.34,
+     "lo": 1322.34,
+     "hi": 1487.18,
+     "gap": -51.01,
+     "z": -1.038,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-11",
+     "spot": 1307.1,
+     "fair": 1389.28,
+     "lo": 1310.02,
+     "hi": 1473.33,
+     "gap": -82.18,
+     "z": -1.707,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2023-12",
+     "spot": 1305.34,
+     "fair": 1354.53,
+     "lo": 1277.26,
+     "hi": 1436.48,
+     "gap": -49.19,
+     "z": -1.036,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-01",
+     "spot": 1327.1,
+     "fair": 1366.61,
+     "lo": 1288.65,
+     "hi": 1449.29,
+     "gap": -39.51,
+     "z": -0.822,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-02",
+     "spot": 1331.56,
+     "fair": 1386.39,
+     "lo": 1307.3,
+     "hi": 1470.27,
+     "gap": -54.84,
+     "z": -1.13,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-03",
+     "spot": 1331.98,
+     "fair": 1387.55,
+     "lo": 1308.4,
+     "hi": 1471.5,
+     "gap": -55.57,
+     "z": -1.145,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-04",
+     "spot": 1369.83,
+     "fair": 1414.45,
+     "lo": 1333.76,
+     "hi": 1500.02,
+     "gap": -44.62,
+     "z": -0.898,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-05",
+     "spot": 1364.17,
+     "fair": 1418.88,
+     "lo": 1337.94,
+     "hi": 1504.72,
+     "gap": -54.71,
+     "z": -1.101,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-06",
+     "spot": 1380.63,
+     "fair": 1429.5,
+     "lo": 1347.95,
+     "hi": 1515.99,
+     "gap": -48.87,
+     "z": -0.974,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-07",
+     "spot": 1382.89,
+     "fair": 1429.7,
+     "lo": 1348.14,
+     "hi": 1516.19,
+     "gap": -46.81,
+     "z": -0.932,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-08",
+     "spot": 1351.94,
+     "fair": 1365.81,
+     "lo": 1287.9,
+     "hi": 1448.44,
+     "gap": -13.88,
+     "z": -0.286,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-09",
+     "spot": 1331.5,
+     "fair": 1341.48,
+     "lo": 1264.96,
+     "hi": 1422.64,
+     "gap": -9.98,
+     "z": -0.209,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-10",
+     "spot": 1361.64,
+     "fair": 1376.74,
+     "lo": 1298.2,
+     "hi": 1460.03,
+     "gap": -15.1,
+     "z": -0.309,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-11",
+     "spot": 1394.47,
+     "fair": 1413.63,
+     "lo": 1332.99,
+     "hi": 1499.15,
+     "gap": -19.16,
+     "z": -0.382,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2024-12",
+     "spot": 1438.09,
+     "fair": 1427.13,
+     "lo": 1345.72,
+     "hi": 1513.47,
+     "gap": 10.96,
+     "z": 0.214,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-01",
+     "spot": 1452.3,
+     "fair": 1446.65,
+     "lo": 1364.13,
+     "hi": 1534.18,
+     "gap": 5.65,
+     "z": 0.109,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-02",
+     "spot": 1445.44,
+     "fair": 1420.94,
+     "lo": 1339.88,
+     "hi": 1506.9,
+     "gap": 24.5,
+     "z": 0.479,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-03",
+     "spot": 1458.76,
+     "fair": 1395.9,
+     "lo": 1316.27,
+     "hi": 1480.35,
+     "gap": 62.87,
+     "z": 1.234,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-04",
+     "spot": 1442.65,
+     "fair": 1369.64,
+     "lo": 1291.51,
+     "hi": 1452.5,
+     "gap": 73.01,
+     "z": 1.454,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-05",
+     "spot": 1388.74,
+     "fair": 1361.6,
+     "lo": 1283.92,
+     "hi": 1443.97,
+     "gap": 27.15,
+     "z": 0.553,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-06",
+     "spot": 1366.26,
+     "fair": 1353.04,
+     "lo": 1275.85,
+     "hi": 1434.9,
+     "gap": 13.22,
+     "z": 0.272,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-07",
+     "spot": 1377.96,
+     "fair": 1359.13,
+     "lo": 1281.59,
+     "hi": 1441.35,
+     "gap": 18.83,
+     "z": 0.385,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-08",
+     "spot": 1390.35,
+     "fair": 1362.56,
+     "lo": 1284.83,
+     "hi": 1444.99,
+     "gap": 27.79,
+     "z": 0.565,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-09",
+     "spot": 1393.09,
+     "fair": 1355.56,
+     "lo": 1278.23,
+     "hi": 1437.57,
+     "gap": 37.53,
+     "z": 0.765,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-10",
+     "spot": 1423.82,
+     "fair": 1370.51,
+     "lo": 1292.33,
+     "hi": 1453.43,
+     "gap": 53.31,
+     "z": 1.069,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-11",
+     "spot": 1459.86,
+     "fair": 1383.78,
+     "lo": 1304.83,
+     "hi": 1467.49,
+     "gap": 76.08,
+     "z": 1.499,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2025-12",
+     "spot": 1466.82,
+     "fair": 1376.37,
+     "lo": 1297.85,
+     "hi": 1459.64,
+     "gap": 90.45,
+     "z": 1.782,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-01",
+     "spot": 1457.21,
+     "fair": 1372.19,
+     "lo": 1293.91,
+     "hi": 1455.21,
+     "gap": 85.02,
+     "z": 1.683,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-02",
+     "spot": 1448.23,
+     "fair": 1357.74,
+     "lo": 1280.28,
+     "hi": 1439.88,
+     "gap": 90.49,
+     "z": 1.807,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-03",
+     "spot": 1490.88,
+     "fair": 1382.29,
+     "lo": 1303.43,
+     "hi": 1465.92,
+     "gap": 108.59,
+     "z": 2.118,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-04",
+     "spot": 1481.35,
+     "fair": 1378.08,
+     "lo": 1299.47,
+     "hi": 1461.46,
+     "gap": 103.26,
+     "z": 2.023,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-05",
+     "spot": 1490.92,
+     "fair": 1370.24,
+     "lo": 1292.07,
+     "hi": 1453.14,
+     "gap": 120.68,
+     "z": 2.364,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-06",
+     "spot": 1530.14,
+     "fair": 1379.31,
+     "lo": 1300.62,
+     "hi": 1462.75,
+     "gap": 150.83,
+     "z": 2.906,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-07",
+     "spot": 1490.85,
+     "fair": 1389.3,
+     "lo": 1310.04,
+     "hi": 1473.35,
+     "gap": 101.55,
+     "z": 1.976,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-08",
+     "spot": 1402.99,
+     "fair": 1369.87,
+     "lo": 1291.72,
+     "hi": 1452.75,
+     "gap": 33.11,
+     "z": 0.669,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-09",
+     "spot": 1358.41,
+     "fair": 1366.17,
+     "lo": 1288.23,
+     "hi": 1448.82,
+     "gap": -7.76,
+     "z": -0.16,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-10",
+     "spot": 1336.51,
+     "fair": 1382.28,
+     "lo": 1303.42,
+     "hi": 1465.91,
+     "gap": -45.76,
+     "z": -0.943,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-11",
+     "spot": 1340.19,
+     "fair": 1386.95,
+     "lo": 1307.82,
+     "hi": 1470.86,
+     "gap": -46.76,
+     "z": -0.96,
+     "nowcast": false,
+     "inSample": true
+    },
+    {
+     "date": "2026-12",
+     "spot": 1329.06,
+     "fair": 1403.92,
+     "lo": 1323.83,
+     "hi": 1488.85,
+     "gap": -74.85,
+     "z": -1.534,
+     "nowcast": true,
+     "inSample": false
+    }
+   ]
   }
  },
  "sources": [
@@ -2615,27 +8383,27 @@
    "id": "spot",
    "name": "달러/원 (ECB 고시 기준)",
    "ok": true,
-   "points": 3575,
-   "lastDate": "2026-12-18",
+   "points": 3576,
+   "lastDate": "2026-12-21",
    "source": "frankfurter:KRW",
    "stale": false
   },
   {
    "id": "spread10y",
    "name": "한미 10년물 금리차 (US−KR)",
-   "ok": false,
-   "points": 0,
-   "lastDate": null,
-   "source": "derived",
-   "error": "no data from fred:DGS10",
+   "ok": true,
+   "points": 167,
+   "lastDate": "2026-11-01",
+   "source": "fred:DGS10 - oecd:OECD.SDD.STES,DSD_STES@DF_FINMARK/KOR.M.IRLT......",
+   "error": null,
    "manual": false
   },
   {
    "id": "dxy",
    "name": "달러인덱스 (DXY, ECB 환율로 산출)",
    "ok": true,
-   "points": 3562,
-   "lastDate": "2026-12-18",
+   "points": 3563,
+   "lastDate": "2026-12-21",
    "source": "frankfurter:DXY-proxy",
    "error": null,
    "manual": false
@@ -2643,19 +8411,19 @@
   {
    "id": "brent",
    "name": "브렌트유",
-   "ok": false,
-   "points": 0,
-   "lastDate": null,
-   "source": "fred",
-   "error": "FRED DCOILBRENTEU: fetch failed",
+   "ok": true,
+   "points": 9152,
+   "lastDate": "2026-12-15",
+   "source": "fred:DCOILBRENTEU",
+   "error": null,
    "manual": false
   },
   {
    "id": "kr_trade",
    "name": "한국 무역수지 12개월 누적 (OECD IMTS, 십억달러)",
    "ok": true,
-   "points": 166,
-   "lastDate": "2026-10-01",
+   "points": 167,
+   "lastDate": "2026-11-01",
    "source": "oecd:OECD.SDD.TPS,DSD_IMTS@DF_IMTS/KOR.W.TB.C.M.USD_EXC.N.N",
    "error": null,
    "manual": false
@@ -2664,8 +8432,8 @@
    "id": "usdjpy",
    "name": "달러/엔",
    "ok": true,
-   "points": 3575,
-   "lastDate": "2026-12-18",
+   "points": 3576,
+   "lastDate": "2026-12-21",
    "source": "frankfurter:JPY",
    "error": null,
    "manual": false
@@ -2674,8 +8442,8 @@
    "id": "usdcny",
    "name": "달러/위안",
    "ok": true,
-   "points": 3575,
-   "lastDate": "2026-12-18",
+   "points": 3576,
+   "lastDate": "2026-12-21",
    "source": "frankfurter:CNY",
    "error": null,
    "manual": false
