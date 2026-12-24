@@ -1,27 +1,27 @@
 {
- "generatedAt": "2026-12-23T02:42:07.864Z",
+ "generatedAt": "2026-12-24T02:51:03.200Z",
  "model": "ensemble",
  "staleSources": [],
- "spotLast": 1338.88,
- "spotLastDate": "2026-12-22",
+ "spotLast": 1338.7,
+ "spotLastDate": "2026-12-23",
  "latest": {
   "month": "2026-12",
-  "spot": 1329.68,
-  "fair": 1404.37,
-  "lo": 1324.25,
-  "hi": 1489.33,
-  "gap": -74.69,
-  "gapPct": -5.32,
-  "z": -1.53,
+  "spot": 1330.21,
+  "fair": 1404.65,
+  "lo": 1324.52,
+  "hi": 1489.62,
+  "gap": -74.44,
+  "gapPct": -5.3,
+  "z": -1.525,
   "nowcast": true,
-  "bandPosition": 0.033
+  "bandPosition": 0.034
  },
  "ecm": {
   "month": "2026-12",
   "prevMonth": "2026-11",
-  "predictedChangeKrw": 17.8,
-  "actualChangeKrw": -10.5,
-  "remainingKrw": 28.3
+  "predictedChangeKrw": 18,
+  "actualChangeKrw": -10,
+  "remainingKrw": 28
  },
  "stats": {
   "r2": 0.8647,
@@ -33,27 +33,27 @@
  "sensitivity": {
   "spread10y": {
    "per": "+10bp",
-   "krw": 0.8062565012107256
+   "krw": 0.8064172507427856
   },
   "dxy": {
    "per": "+1%",
-   "krw": 3.5874299100189675
+   "krw": 3.5876733725623304
   },
   "brent": {
    "per": "+1%",
-   "krw": 0.13430966107760625
+   "krw": 0.134336439423129
   },
   "kr_trade": {
    "per": "+10 십억달러",
-   "krw": 0.40524574531067975
+   "krw": 0.4053265422578426
   },
   "usdjpy": {
    "per": "+1%",
-   "krw": 5.717798472420455
+   "krw": 5.719277646985659
   },
   "usdcny": {
    "per": "+1%",
-   "krw": 6.451216495509094
+   "krw": 6.452150167533581
   }
  }
 }
